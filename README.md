@@ -2,7 +2,7 @@
   <img src="assets/icons/rustudio-256.png" width="128" alt="rustudio icon">
 </p>
 
-<h1 align="center">rustudio</h1>
+<h1 align="center">ListStudio</h1>
 
 <p align="center">
   <a href="https://web.rustudio.org"><img src="https://img.shields.io/badge/Web-web.rustudio.org-26bdfd?logo=webassembly&logoColor=white" alt="Open Rustudio Web"></a>
@@ -11,11 +11,11 @@
   <a href="https://ko-fi.com/beebit"><img src="https://img.shields.io/badge/Ko--fi-support%20rustudio-FF5E5B?logo=ko-fi&logoColor=white" alt="Support rustudio on Ko-fi"></a>
 </p>
 
-**A native Linux, Windows, macOS, Android, iOS & Web Roblox Studio, written in Rust.** Open, edit and save
+**ListStudio — a Roblox-compatible game creation editor for Linux, Windows, macOS, Android, iOS & Web, based on Rustudio and written in Rust.** Open, edit and save
 Roblox places, press Play and run them with real Luau, physics, characters
 and GUIs, without Wine.
 
-> **Official repository:** [github.com/rustudio-org/rustudio](https://github.com/rustudio-org/rustudio) is the only official source and release page for rustudio. Official mobile builds (Android & iOS) are also linked from [web.rustudio.org/mobile](https://web.rustudio.org/mobile), and the browser build runs at [web.rustudio.org](https://web.rustudio.org). Forks and redistributed builds must comply with the [GPL-3.0 license](LICENSE), preserve copyright attribution, and state any modifications.
+> **Upstream project:** [github.com/rustudio-org/rustudio](https://github.com/rustudio-org/rustudio) is the official upstream source and release page for Rustudio. This repository is a ListStudio fork and is not affiliated with Roblox or the Rustudio maintainers. Official mobile builds (Android & iOS) are also linked from [web.rustudio.org/mobile](https://web.rustudio.org/mobile), and the browser build runs at [web.rustudio.org](https://web.rustudio.org). Forks and redistributed builds must comply with the [GPL-3.0 license](LICENSE), preserve copyright attribution, and state any modifications.
 
 ![Editing a place in rustudio](docs/images/editor.png)
 
