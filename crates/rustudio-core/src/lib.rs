@@ -40,6 +40,7 @@ pub mod load_trace;
 pub mod loading;
 pub mod log;
 pub mod studio_content;
+pub mod cloud_content;
 pub mod studio_vfs;
 pub mod paths;
 pub mod test_files;
