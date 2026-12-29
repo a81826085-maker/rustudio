@@ -93,3 +93,13 @@ pub(crate) fn with_shader_stack<R: Send>(f: impl FnOnce() -> R + Send) -> R {
 pub(crate) fn with_shader_stack<R>(f: impl FnOnce() -> R) -> R {
     f()
 }
+
+
+/// Conservative Android GPU mode: avoid concurrent GPU work during startup.
+/// Mobile vendor drivers are less reliable when pipelines/resources are built
+/// simultaneously from the UI, render, and speculative prewarm threads.
+#[cfg(target_os = "android")]
+pub fn configure_android_gpu_safety() {
+    egui_wgpu::prewarm::set_single_thread_gpu(true);
+    render_thread::set_inline(true);
+}
