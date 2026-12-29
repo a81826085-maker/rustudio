@@ -2,7 +2,7 @@
   "schema": 1,
   "product": "ListStudio",
   "channel": "stable",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "min_app_version": "0.11.4",
   "files": [
     {
@@ -10,6 +10,18 @@
       "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/catalog.json",
       "sha256": "121030887045491d321f4b3b058f4c11d2527048585b63e4b267ef214e7f0208",
       "bytes": 1503
+    },
+    {
+      "path": "addons/liststudio-mobile-toolkit/addon.toml",
+      "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/addons/liststudio-mobile-toolkit/addon.toml",
+      "sha256": "c97653079b5b8b4bd0fa96a3a67832675c08ba14adec3edf65ac8c03153fe142",
+      "bytes": 375
+    },
+    {
+      "path": "addons/liststudio-mobile-toolkit/snippets/mobile.json",
+      "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/addons/liststudio-mobile-toolkit/snippets/mobile.json",
+      "sha256": "f467dce8eea8b417e272e2d2beb68aec7ea2e678775a12efe7452ffbffe662c6",
+      "bytes": 3989
     }
   ]
 }
