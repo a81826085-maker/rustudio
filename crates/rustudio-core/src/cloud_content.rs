@@ -100,16 +100,33 @@ fn sync(resource_root: &Path) -> Result<(), String> {
             return Err(format!("invalid URL or SHA-256 digest for {}", entry.path));
         }
         let relative = Path::new(&entry.path);
+        let extension = relative.extension().and_then(|e| e.to_str()).unwrap_or("");
         if relative.as_os_str().is_empty()
             || relative.components().any(|c| !matches!(c, Component::Normal(_)))
             || !matches!(
-                relative.extension().and_then(|e| e.to_str()).unwrap_or(""),
-                "json" | "png" | "jpg" | "jpeg" | "webp" | "ogg" | "wav" | "ttf" | "otf"
+                extension,
+                "json" | "toml" | "png" | "jpg" | "jpeg" | "webp" | "ogg" | "wav" | "ttf" | "otf"
             )
         {
             return Err(format!("blocked cloud asset path: {}", entry.path));
         }
-        let destination = cloud_root.join(relative);
+
+        // Declarative addon packages are installed into the normal addon
+        // directory and discovered by the editor on the next launch. The feed
+        // deliberately excludes executable scripts and native libraries.
+        let destination = if let Some(addon_relative) = entry.path.strip_prefix("addons/") {
+            if addon_relative.is_empty()
+                || addon_relative.split('/').any(|part| part.is_empty() || part == "." || part == "..")
+            {
+                return Err(format!("invalid cloud addon path: {}", entry.path));
+            }
+            if matches!(extension, "luau" | "lua" | "js" | "wasm" | "so" | "dll" | "dylib") {
+                return Err(format!("executable cloud addon content is blocked: {}", entry.path));
+            }
+            crate::paths::addons().join(addon_relative)
+        } else {
+            cloud_root.join(relative)
+        };
         if std::fs::read(&destination).ok().is_some_and(|existing| {
             existing.len() as u64 == entry.bytes
                 && format!("{:x}", sha2::Sha256::digest(&existing)).eq_ignore_ascii_case(&entry.sha256)
