@@ -1,0 +1,11 @@
+schema = 1
+id = "liststudio.mobile-toolkit"
+name = "ListStudio Mobile Toolkit"
+version = "1.0.0"
+author = "ListStudio"
+description = "Дополнительные подсказки и заготовки Luau для мобильного редактора ListStudio."
+min_rustudio = "0.11.4"
+platforms = ["desktop", "web"]
+
+[contributes]
+snippets = ["snippets/mobile.json"]
