@@ -1717,16 +1717,20 @@ fn choice_default(key: &str) -> Option<&'static str> {
         };
     }
     if cfg!(target_os = "android") {
+        let weak = weak_gpu();
         return match key {
             "quality" => Some("automatic"),
-            // Mobile 3D targets are already DPR-capped (1.75x base, stepping
-            // down under thermal load), so defaulting 3D resolution to 100%
-            // avoids double-scaling high-DPI Android displays into chunky
-            // quarter-res pixels while keeping fillrate bounded.
-            "resolution" => Some("100"),
+            // Weak Android GPUs use a deliberately lighter editor baseline:
+            // 50% render scale draws one quarter of the pixels, low shading
+            // skips expensive material/light work, and shadows/grass are off.
+            // Text and editor controls remain at native UI resolution.
+            "resolution" => Some(if weak { "50" } else { "100" }),
+            "detail" => Some(if weak { "low" } else { "medium" }),
             "ssao" => Some("off"),
-            "shadows" => Some("reduced"),
-            "grass" => Some("reduced"),
+            "shadows" => Some(if weak { "off" } else { "reduced" }),
+            "grass" => Some(if weak { "off" } else { "reduced" }),
+            "idle" => Some("pause"),
+            "fps_when_hot" => Some("30"),
             "present" => Some("mailbox"),
             _ => None,
         };
