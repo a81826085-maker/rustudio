@@ -1,14 +1,24 @@
 {
   "schema": 1,
   "product": "ListStudio",
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.0.1",
   "sections": [
     {
       "id": "creator-marketplace",
       "title": "Библиотека ассетов",
       "status": "available",
       "provider": "Roblox Creator Marketplace",
-      "asset_types": ["models", "meshes", "images", "audio", "animations", "packages", "fonts", "plugins", "places"],
+      "asset_types": [
+        "models",
+        "meshes",
+        "images",
+        "audio",
+        "animations",
+        "packages",
+        "fonts",
+        "plugins",
+        "places"
+      ],
       "integration": "native-asset-manager"
     },
     {
@@ -16,7 +26,17 @@
       "title": "Базовые ресурсы редактора",
       "status": "available",
       "provider": "Roblox deployment CDN",
-      "asset_groups": ["avatars", "fonts", "sky", "sounds", "textures", "models", "terrain", "scripts", "reflection-metadata"],
+      "asset_groups": [
+        "avatars",
+        "fonts",
+        "sky",
+        "sounds",
+        "textures",
+        "models",
+        "terrain",
+        "scripts",
+        "reflection-metadata"
+      ],
       "integration": "native-studio-content-downloader",
       "download_policy": "background-first-launch-cache-offline"
     },
@@ -24,8 +44,27 @@
       "id": "liststudio-cloud",
       "title": "Ресурсы ListStudio",
       "status": "ready-for-content",
-      "asset_groups": ["templates", "materials", "ui-themes", "tutorials", "sample-projects"],
+      "asset_groups": [
+        "templates",
+        "materials",
+        "ui-themes",
+        "tutorials",
+        "sample-projects"
+      ],
       "download_policy": "manifest-hash-verified-cache"
+    },
+    {
+      "id": "liststudio-mobile-toolkit",
+      "title": "ListStudio Mobile Toolkit",
+      "status": "available",
+      "provider": "ListStudio Cloud",
+      "package_path": "addons/liststudio-mobile-toolkit/",
+      "features": [
+        "12 Luau snippets",
+        "mobile-friendly code templates"
+      ],
+      "install_policy": "automatic-on-first-launch-reload-after-download",
+      "executable_code": false
     }
   ],
   "platform": {
