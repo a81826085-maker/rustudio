@@ -45,7 +45,49 @@ pub fn load_style() {
 pub fn configure(ctx: &egui::Context) {
     let chrome = crate::addons::active_chrome();
     ctx.global_style_mut(|style| {
+        // ListStudio brand layer for every egui control, including widgets
+        // not routed through the custom editor_chrome button painter.
+        let accent = rustudio_engine::theme::accent();
+        let select = rustudio_engine::theme::select();
+        let panel = rustudio_engine::theme::panel();
+        let panel_alt = rustudio_engine::theme::panel_alt();
+        let panel_dark = rustudio_engine::theme::panel_dark();
+        let text = rustudio_engine::theme::text();
+        let text_dim = rustudio_engine::theme::text_dim();
+        let radius = egui::CornerRadius::same(7);
         let v = &mut style.visuals;
+        v.dark_mode = rustudio_engine::theme::is_dark();
+        v.hyperlink_color = select;
+        v.faint_bg_color = panel_alt;
+        v.extreme_bg_color = panel_dark;
+        v.text_edit_bg_color = Some(panel_dark);
+        v.code_bg_color = panel_dark;
+        v.warn_fg_color = rustudio_engine::theme::warn();
+        v.error_fg_color = rustudio_engine::theme::error();
+        v.window_fill = panel;
+        v.panel_fill = panel;
+        v.window_corner_radius = radius;
+        v.menu_corner_radius = radius;
+        v.selection.bg_fill = rustudio_engine::theme::select_bg();
+        v.selection.stroke = Stroke::new(1.0, select);
+        v.widgets.noninteractive.corner_radius = radius;
+        v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, text_dim);
+        v.widgets.inactive.corner_radius = radius;
+        v.widgets.inactive.weak_bg_fill = panel_alt;
+        v.widgets.inactive.fg_stroke = Stroke::new(1.0, text);
+        v.widgets.hovered.corner_radius = radius;
+        v.widgets.hovered.weak_bg_fill = rustudio_engine::theme::hover_bg();
+        v.widgets.hovered.bg_fill = rustudio_engine::theme::hover_bg();
+        v.widgets.hovered.fg_stroke = Stroke::new(1.5, text);
+        v.widgets.active.corner_radius = radius;
+        v.widgets.active.weak_bg_fill = rustudio_engine::theme::select_bg();
+        v.widgets.active.bg_fill = rustudio_engine::theme::select_bg();
+        v.widgets.active.fg_stroke = Stroke::new(1.5, select);
+        v.widgets.open.corner_radius = radius;
+        v.widgets.open.weak_bg_fill = rustudio_engine::theme::select_bg();
+        v.widgets.open.fg_stroke = Stroke::new(1.0, accent);
+        style.spacing.button_padding = egui::vec2(10.0, 6.0);
+        style.spacing.item_spacing = egui::vec2(8.0, 6.0);
         if let Some(s) = &chrome.popup_shadow {
             v.popup_shadow = egui::epaint::Shadow {
                 offset: s.offset,
