@@ -69,7 +69,19 @@ pub fn android_main(app: AndroidApp) {
     // and tees every record to Android `logcat`, `Android/data/.../files/Logs/`,
     // and early-release auto-telemetry.
     rustudio_core::diagnostics::init();
-    rustudio_core::cloud_content::start_background_sync(resource_dir.clone());
+    if let Some(sync) = rustudio_core::cloud_content::start_background_sync(resource_dir.clone()) {
+        // If cloud addon packages arrive after the editor has initialized its
+        // registry, reload them live. If they arrive earlier, normal startup
+        // discovery will see them. Download failure leaves built-ins/offline
+        // cache untouched.
+        let _ = std::thread::Builder::new()
+            .name("liststudio-addon-refresh".into())
+            .spawn(move || {
+                let _ = sync.join();
+                let loaded = rustudio::addons::reload();
+                log::info!(target: "liststudio::cloud", "Addon registry refreshed after cloud sync ({loaded} addons)");
+            });
+    }
     rustudio_core::android_telemetry::init(
         env!("CARGO_PKG_VERSION"),
         option_env!("RUSTUDIO_GIT_SHA").or(option_env!("RUSTUDIO_GIT")),
