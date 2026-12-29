@@ -563,6 +563,12 @@ fn window_arg(argv: &[String]) -> Option<(u32, u32)> {
 static PENDING_ANDROID_APP: std::sync::Mutex<Option<android_activity::AndroidApp>> =
     std::sync::Mutex::new(None);
 
+/// Select conservative GPU scheduling before Android's renderer is created.
+#[cfg(target_os = "android")]
+pub fn configure_android_gpu_safety() {
+    rustudio_render::configure_android_gpu_safety();
+}
+
 /// Android `NativeActivity` entry point called from `crates/rustudio-android`.
 #[cfg(target_os = "android")]
 pub fn run_android(android_app: android_activity::AndroidApp) -> eframe::Result<()> {
