@@ -248,10 +248,21 @@ impl WgpuSetupCreateNew {
     pub fn without_display_handle() -> Self {
         Self {
             instance_descriptor: wgpu::InstanceDescriptor {
-                // Add GL backend, primarily because WebGPU is not stable enough yet.
-                // (note however, that the GL backend needs to be opted-in via the wgpu feature flag "webgl")
-                backends: wgpu::Backends::from_env()
-                    .unwrap_or(wgpu::Backends::PRIMARY | wgpu::Backends::GL),
+                // Android starts with GLES: several mobile Vulkan drivers have
+                // been observed to crash inside native vendor code during adapter
+                // initialization, before Rust can recover or try another backend.
+                // Painter::set_window retries Vulkan if GLES setup returns an error.
+                // Other platforms keep wgpu's normal primary-backend preference.
+                backends: wgpu::Backends::from_env().unwrap_or_else(|| {
+                    #[cfg(target_os = "android")]
+                    {
+                        wgpu::Backends::GL
+                    }
+                    #[cfg(not(target_os = "android"))]
+                    {
+                        wgpu::Backends::PRIMARY | wgpu::Backends::GL
+                    }
+                }),
                 flags: wgpu::InstanceFlags::from_build_config().with_env(),
                 backend_options: wgpu::BackendOptions::from_env_or_default(),
                 memory_budget_thresholds: wgpu::MemoryBudgetThresholds::default(),
