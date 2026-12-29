@@ -2,7 +2,14 @@
   "schema": 1,
   "product": "ListStudio",
   "channel": "stable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_app_version": "0.11.4",
-  "files": []
+  "files": [
+    {
+      "path": "catalog.json",
+      "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/catalog.json",
+      "sha256": "121030887045491d321f4b3b058f4c11d2527048585b63e4b267ef214e7f0208",
+      "bytes": 1503
+    }
+  ]
 }
