@@ -9,7 +9,7 @@
 #   tools/android/build-apk.sh --profile agent # faster incremental build profile
 #   tools/android/build-apk.sh --release       # force release-android LTO profile
 
-# Output: target/android/rustudio-<version>-<abi>.apk
+# Output: target/android/ListStudio-<version>-<abi>.apk
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
@@ -193,11 +193,11 @@ mkdir -p \
     "$STAGE/res/mipmap-xxxhdpi"
 mkdir -p "$STAGE/res/xml"
 cp "$ROOT/tools/android/data_extraction_rules.xml" "$STAGE/res/xml/"
-cp "$ROOT/assets/icons/rustudio-48.png"  "$STAGE/res/mipmap-mdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-64.png"  "$STAGE/res/mipmap-hdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-256.png" "$STAGE/res/mipmap-xxxhdpi/ic_launcher.png"
+# Use the ListStudio-branded launcher artwork at every density until dedicated
+# density exports are generated. Keep the package/JNI identifiers unchanged.
+for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+    cp "$ROOT/assets/icons/liststudio-green-icon-64.png" "$STAGE/res/mipmap-$density/ic_launcher.png"
+done
 
 # 4. Stage bundled runtime resources (extracted on launch by RustudioActivity).
 cp "$ROOT/api-dump.json" "$STAGE/assets/resources/api-dump.json"
@@ -269,7 +269,7 @@ if [ ! -f "$KEYSTORE" ]; then
         -dname "CN=Rustudio Debug,O=Rustudio,C=US" >/dev/null 2>&1
 fi
 
-FINAL_APK="$OUT/rustudio-${VERSION}-${OUT_SUFFIX}.apk"
+FINAL_APK="$OUT/ListStudio-${VERSION}-${OUT_SUFFIX}.apk"
 "$BUILD_TOOLS/apksigner" sign \
     --ks "$KEYSTORE" \
     --ks-pass "pass:$KS_PASS" \
