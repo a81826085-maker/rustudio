@@ -79,19 +79,39 @@ pub fn android_main(app: AndroidApp) {
         rustudio_core::android_ffi::is_test_loop(),
     );
 
-    match rustudio::run_android(app) {
-        Ok(()) => {
-            log::info!(target: "rustudio::android", "Rustudio Android exited cleanly");
+    // Keep a Rust panic from silently closing the NativeActivity. Driver
+    // faults delivered as SIGSEGV/SIGABRT cannot be caught here, but ordinary
+    // startup/render initialization panics become a readable diagnostic.
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        rustudio::run_android(app)
+    }));
+    match result {
+        Ok(Ok(())) => {
+            log::info!(target: "rustudio::android", "ListStudio Android exited cleanly");
             rustudio_core::android_telemetry::flush_now();
         }
-        Err(error) => {
-            log::error!(target: "rustudio::android", "Rustudio Android startup or event loop failed: {error}");
+        Ok(Err(error)) => {
+            log::error!(target: "rustudio::android", "ListStudio Android startup or event loop failed: {error}");
             rustudio_core::android_telemetry::flush_now();
-            let mut body = format!("Rustudio could not start:\n\n{error}");
+            let mut body = format!("ListStudio could not start:\n\n{error}");
             if let Some(log_path) = rustudio_core::diagnostics::path() {
                 body.push_str(&format!("\n\nDiagnostic log:\n{}", log_path.display()));
             }
-            rustudio_core::android_ffi::alert("Rustudio failed to start", &body);
+            rustudio_core::android_ffi::alert("ListStudio failed to start", &body);
+        }
+        Err(payload) => {
+            let reason = payload.downcast_ref::<&str>().map(|s| (*s).to_owned())
+                .or_else(|| payload.downcast_ref::<String>().cloned())
+                .unwrap_or_else(|| "unknown Rust panic".to_owned());
+            log::error!(target: "rustudio::android", "ListStudio Android panicked during startup or rendering: {reason}");
+            rustudio_core::android_telemetry::flush_now();
+            let mut body = format!(
+                "ListStudio stopped after an internal error:\n\n{reason}\n\nThe app did not finish starting. Please send this message and the diagnostic log to the developer."
+            );
+            if let Some(log_path) = rustudio_core::diagnostics::path() {
+                body.push_str(&format!("\n\nDiagnostic log:\n{}", log_path.display()));
+            }
+            rustudio_core::android_ffi::alert("ListStudio encountered an error", &body);
         }
     }
 }
