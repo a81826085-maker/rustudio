@@ -50,7 +50,7 @@ report.Parent = root
 local function makeButton(text, y, color)
     local b = Instance.new("TextButton")
     b.Size = UDim2.new(1, -24, 0, 32)
-    b.Position = UDim2.fromOffset(12, y)
+    b.Position = UDim2.new(0, 12, 1, y)
     b.BackgroundColor3 = color
     b.BorderSizePixel = 0
     b.Text = text
