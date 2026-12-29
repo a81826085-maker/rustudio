@@ -33,7 +33,7 @@ struct Manifest {
 struct ManifestFile {
     path: String,
     url: String,
-    blake3: String,
+    sha256: String,
     bytes: u64,
 }
 
@@ -94,10 +94,10 @@ fn sync(resource_root: &Path) -> Result<(), String> {
         if total > MAX_TOTAL_BYTES {
             return Err("cloud manifest exceeds total download limit".into());
         }
-        if !entry.url.starts_with("https://") || entry.blake3.len() != 64
-            || !entry.blake3.bytes().all(|b| b.is_ascii_hexdigit())
+        if !entry.url.starts_with("https://") || entry.sha256.len() != 64
+            || !entry.sha256.bytes().all(|b| b.is_ascii_hexdigit())
         {
-            return Err(format!("invalid URL or digest for {}", entry.path));
+            return Err(format!("invalid URL or SHA-256 digest for {}", entry.path));
         }
         let relative = Path::new(&entry.path);
         if relative.as_os_str().is_empty()
@@ -112,7 +112,7 @@ fn sync(resource_root: &Path) -> Result<(), String> {
         let destination = cloud_root.join(relative);
         if std::fs::read(&destination).ok().is_some_and(|existing| {
             existing.len() as u64 == entry.bytes
-                && format!("{:x}", sha2::Sha256::digest(&existing)).eq_ignore_ascii_case(&entry.blake3)
+                && format!("{:x}", sha2::Sha256::digest(&existing)).eq_ignore_ascii_case(&entry.sha256)
         }) {
             continue;
         }
@@ -129,9 +129,9 @@ fn sync(resource_root: &Path) -> Result<(), String> {
             .read_to_end(&mut data)
             .map_err(|e| format!("read failed for {}: {e}", entry.path))?;
         if data.len() as u64 != entry.bytes
-            || !format!("{:x}", sha2::Sha256::digest(&data)).eq_ignore_ascii_case(&entry.blake3)
+            || !format!("{:x}", sha2::Sha256::digest(&data)).eq_ignore_ascii_case(&entry.sha256)
         {
-            return Err(format!("integrity check failed for {}", entry.path));
+            return Err(format!("SHA-256 integrity check failed for {}", entry.path));
         }
         let parent = destination.parent().ok_or("invalid cloud destination")?;
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
