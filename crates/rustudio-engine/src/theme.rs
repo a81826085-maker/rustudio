@@ -2,12 +2,9 @@
 //! panel and overlay reads the active palette in a single relaxed load without
 //! lock contention on Desktop or Web (`wasm32`).
 //!
-//! Default palette (`defaults::*`): Roblox Studio's dark theme, sampled from a
-//! Studio Baseplate screenshot (Vinegar) — panel #191a1f, headers #202227, menu
-//! bar #121215, fields #2c2d33, active tab #33343a, dividers #353741, accent
-//! #335fff (the Play button) — and Studio's "Select Color" (0.1, 0.6, 1) /
-//! "Hover Over Color" (0.7, 0.9, 1) settings. rustudio's name and icons stay
-//! its own.
+//! ListStudio's custom dark-green interface palette. Deep graphite-green panels,
+//! soft mint separators, rounded controls and a vivid grass-green accent make
+//! the editor visually distinct while keeping text contrast high.
 
 use std::sync::atomic::{AtomicU32, AtomicU64, AtomicU8, Ordering};
 
@@ -18,24 +15,24 @@ use egui::{Color32, CornerRadius, Stroke};
 pub mod defaults {
     use egui::Color32;
 
-    pub const BG: Color32 = Color32::from_rgb(25, 26, 31);
-    pub const PANEL: Color32 = Color32::from_rgb(25, 26, 31);
-    pub const PANEL_ALT: Color32 = Color32::from_rgb(44, 45, 51);
-    pub const PANEL_DARK: Color32 = Color32::from_rgb(32, 34, 39);
+    pub const BG: Color32 = Color32::from_rgb(14, 20, 16);
+    pub const PANEL: Color32 = Color32::from_rgb(20, 28, 22);
+    pub const PANEL_ALT: Color32 = Color32::from_rgb(31, 43, 34);
+    pub const PANEL_DARK: Color32 = Color32::from_rgb(17, 25, 19);
     /// The menu bar.
-    pub const MENU_BAR: Color32 = Color32::from_rgb(18, 18, 21);
+    pub const MENU_BAR: Color32 = Color32::from_rgb(11, 17, 13);
     /// The selected ribbon tab / toggled tool.
-    pub const ACTIVE_TAB: Color32 = Color32::from_rgb(51, 52, 58);
-    pub const DIVIDER: Color32 = Color32::from_rgb(53, 55, 65);
+    pub const ACTIVE_TAB: Color32 = Color32::from_rgb(43, 66, 47);
+    pub const DIVIDER: Color32 = Color32::from_rgb(48, 67, 51);
     pub const TEXT: Color32 = Color32::from_rgb(247, 247, 248);
-    pub const TEXT_DIM: Color32 = Color32::from_rgb(165, 167, 174);
-    pub const ACCENT: Color32 = Color32::from_rgb(51, 95, 255);
-    pub const SELECT: Color32 = Color32::from_rgb(25, 153, 255);
-    pub const SELECT_BG: Color32 = Color32::from_rgb(38, 62, 120);
-    pub const HOVER_BG: Color32 = Color32::from_rgb(44, 45, 51);
+    pub const TEXT_DIM: Color32 = Color32::from_rgb(164, 184, 166);
+    pub const ACCENT: Color32 = Color32::from_rgb(102, 220, 82);
+    pub const SELECT: Color32 = Color32::from_rgb(124, 238, 103);
+    pub const SELECT_BG: Color32 = Color32::from_rgb(35, 75, 43);
+    pub const HOVER_BG: Color32 = Color32::from_rgb(38, 53, 40);
     /// 3D hover outline (Studio's "Hover Over Color").
-    pub const HOVER_3D: Color32 = Color32::from_rgb(179, 230, 255);
-    pub const FAINT_BG: Color32 = Color32::from_rgb(30, 31, 37);
+    pub const HOVER_3D: Color32 = Color32::from_rgb(190, 255, 164);
+    pub const FAINT_BG: Color32 = Color32::from_rgb(24, 34, 26);
     /// The Device Simulator (sampled from Studio 0.748's captures): its bar,
     /// the bar's pills (light while their menu is open), the device frame's
     /// black and dark grey bodies, its side buttons and side frame, and the
@@ -54,19 +51,19 @@ pub mod defaults {
     pub const TOAST_TEXT: Color32 = TEXT;
     pub const TOAST_ACTION: Color32 = SELECT;
     pub const TOAST_BORDER: Color32 = DIVIDER;
-    pub const INFO: Color32 = Color32::from_rgb(143, 180, 255);
+    pub const INFO: Color32 = Color32::from_rgb(145, 210, 156);
     pub const WARN: Color32 = Color32::from_rgb(240, 200, 90);
     pub const ERROR: Color32 = Color32::from_rgb(240, 96, 86);
-    pub const SUCCESS: Color32 = Color32::from_rgb(78, 201, 120);
+    pub const SUCCESS: Color32 = Color32::from_rgb(112, 225, 105);
     pub const SELECTION_TEXT: Color32 = Color32::from_rgb(255, 255, 255);
     /// Text and icons drawn on bright accent-colored fills (accent, select,
     /// warn, error, success); [`text_on`] picks it over white when it reads better.
     pub const ON_ACCENT: Color32 = Color32::from_rgb(255, 255, 255);
 
-    pub const CORNER_RADIUS_WINDOW: u8 = 3;
-    pub const CORNER_RADIUS_WIDGET: u8 = 2;
-    pub const ITEM_SPACING: [f32; 2] = [6.0, 4.0];
-    pub const BUTTON_PADDING: [f32; 2] = [6.0, 2.0];
+    pub const CORNER_RADIUS_WINDOW: u8 = 10;
+    pub const CORNER_RADIUS_WIDGET: u8 = 7;
+    pub const ITEM_SPACING: [f32; 2] = [8.0, 6.0];
+    pub const BUTTON_PADDING: [f32; 2] = [10.0, 5.0];
     pub const TAB_BAR_HEIGHT: f32 = 24.0;
     pub const DOCK_SEPARATOR_WIDTH: f32 = 2.0;
 }
@@ -125,7 +122,7 @@ pub struct UiThemePalette {
 }
 
 impl UiThemePalette {
-    /// Exact default Studio Dark palette.
+    /// ListStudio's default dark-green palette.
     pub const fn studio_dark() -> Self {
         Self {
             appearance: Appearance::Dark,
