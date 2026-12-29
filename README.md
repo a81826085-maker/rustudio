@@ -227,3 +227,8 @@ Licensed under the [GNU General Public License v3.0](LICENSE) (`GPL-3.0-only`).
 Forks and derivative works must remain under GPL-3.0, preserve copyright and
 license notices, and clearly state any changes made. Vendored crates in
 `vendor/` keep their own licences.
+
+
+## ListStudio roadmap
+
+See [ROADMAP.md](ROADMAP.md) for the ListStudio-specific plan, including mobile stabilization, AI Builder, Marketplace, Cloud Projects, Game Analytics, and feature verification. Items in the roadmap are planned until implemented and tested; the inherited Rustudio feature list above describes the upstream codebase, not a guarantee that every feature has been verified in this fork.
