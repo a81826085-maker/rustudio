@@ -30,6 +30,9 @@ pub fn android_main(app: AndroidApp) {
         .unwrap_or_else(|| files_dir.join("cache"));
     let resource_dir = files_dir.join("resources");
 
+    // Fetch verified, data-only ListStudio content in the background. This is
+    // intentionally non-blocking and never downloads executable code.
+
     let _ = std::fs::create_dir_all(&files_dir);
     let _ = std::fs::create_dir_all(&cache_dir);
 
@@ -66,6 +69,7 @@ pub fn android_main(app: AndroidApp) {
     // and tees every record to Android `logcat`, `Android/data/.../files/Logs/`,
     // and early-release auto-telemetry.
     rustudio_core::diagnostics::init();
+    rustudio_core::cloud_content::start_background_sync(resource_dir.clone());
     rustudio_core::android_telemetry::init(
         env!("CARGO_PKG_VERSION"),
         option_env!("RUSTUDIO_GIT_SHA").or(option_env!("RUSTUDIO_GIT")),
