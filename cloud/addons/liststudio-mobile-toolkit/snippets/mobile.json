@@ -1,0 +1,135 @@
+{
+  "Server Script": {
+    "prefix": "server",
+    "body": [
+      "-- Server-side script",
+      "local Players = game:GetService(\"Players\")",
+      "",
+      "$0"
+    ],
+    "description": "Быстрый шаблон серверного скрипта"
+  },
+  "Local Script": {
+    "prefix": "local",
+    "body": [
+      "-- Client-side script",
+      "local Players = game:GetService(\"Players\")",
+      "local player = Players.LocalPlayer",
+      "",
+      "$0"
+    ],
+    "description": "Быстрый шаблон LocalScript"
+  },
+  "Create Part": {
+    "prefix": "part",
+    "body": [
+      "local part = Instance.new(\"Part\")",
+      "part.Name = \"NewPart\"",
+      "part.Size = Vector3.new(4, 1, 4)",
+      "part.Anchored = true",
+      "part.Position = Vector3.new(0, 5, 0)",
+      "part.Parent = workspace",
+      "$0"
+    ],
+    "description": "Создать и настроить Part"
+  },
+  "Touch Event": {
+    "prefix": "touch",
+    "body": [
+      "local part = script.Parent",
+      "part.Touched:Connect(function(hit)",
+      "    local character = hit:FindFirstAncestorOfClass(\"Model\")",
+      "    local humanoid = character and character:FindFirstChildOfClass(\"Humanoid\")",
+      "    if not humanoid then return end",
+      "    $0",
+      "end)"
+    ],
+    "description": "Безопасная заготовка события касания"
+  },
+  "Player Added": {
+    "prefix": "playeradded",
+    "body": [
+      "game:GetService(\"Players\").PlayerAdded:Connect(function(player)",
+      "    $0",
+      "end)"
+    ],
+    "description": "Обработчик входа игрока"
+  },
+  "Debris Cleanup": {
+    "prefix": "debris",
+    "body": [
+      "local Debris = game:GetService(\"Debris\")",
+      "Debris:AddItem(${1:instance}, ${2:5})$0"
+    ],
+    "description": "Удалить временный объект через Debris"
+  },
+  "Tween": {
+    "prefix": "tween",
+    "body": [
+      "local TweenService = game:GetService(\"TweenService\")",
+      "local info = TweenInfo.new(${1:1}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)",
+      "local tween = TweenService:Create(${2:object}, info, {${3:Transparency} = ${4:1}})",
+      "tween:Play()$0"
+    ],
+    "description": "Создать Tween анимацию"
+  },
+  "Remote Event": {
+    "prefix": "remote",
+    "body": [
+      "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")",
+      "local event = ReplicatedStorage:WaitForChild(\"${1:RemoteEvent}\")",
+      "event.OnServerEvent:Connect(function(player, ...)",
+      "    $0",
+      "end)"
+    ],
+    "description": "Обработчик RemoteEvent на сервере"
+  },
+  "Raycast": {
+    "prefix": "raycast",
+    "body": [
+      "local params = RaycastParams.new()",
+      "params.FilterType = Enum.RaycastFilterType.Exclude",
+      "params.FilterDescendantsInstances = {${1:character}}",
+      "local result = workspace:Raycast(${2:origin}, ${3:direction}, params)",
+      "if result then",
+      "    print(result.Instance, result.Position)",
+      "end$0"
+    ],
+    "description": "Шаблон Raycast с фильтром"
+  },
+  "Data Store": {
+    "prefix": "datastore",
+    "body": [
+      "local DataStoreService = game:GetService(\"DataStoreService\")",
+      "local store = DataStoreService:GetDataStore(\"${1:PlayerData}\")",
+      "",
+      "$0"
+    ],
+    "description": "Начало работы с DataStore"
+  },
+  "Module Table": {
+    "prefix": "module",
+    "body": [
+      "local ${1:Module} = {}",
+      "",
+      "function ${1:Module}.init()",
+      "    $0",
+      "end",
+      "",
+      "return ${1:Module}"
+    ],
+    "description": "Шаблон ModuleScript с init"
+  },
+  "Protected Call": {
+    "prefix": "pcall",
+    "body": [
+      "local success, result = pcall(function()",
+      "    $0",
+      "end)",
+      "if not success then",
+      "    warn(result)",
+      "end"
+    ],
+    "description": "Обработать ошибку через pcall"
+  }
+}
