@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "product": "ListStudio",
+  "channel": "stable",
+  "version": "1.0.0",
+  "min_app_version": "0.11.4",
+  "files": []
+}
