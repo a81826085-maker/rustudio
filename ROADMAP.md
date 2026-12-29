@@ -4,6 +4,11 @@ ListStudio is a GPL-3.0-only fork of Rustudio. Keep upstream copyright and licen
 
 This roadmap separates features already advertised by the inherited codebase from work that still needs implementation and verification. A feature listed as existing is not automatically verified on every Android device.
 
+## ListStudio-only features
+
+- [x] **Scene Doctor**: offline scene scan for loose parts, lights, transparent parts and scripts; select flagged parts and explicitly anchor selected parts with Undo support.
+- [x] **Compact Android build**: one ARM64 APK by default; optional ARM32/x86_64 builds remain maintainer-only.
+
 ## Existing foundation — audit and stabilize
 
 - [ ] Mobile/touch editing: test gestures, virtual cursor, floating keyboard, and compact panel layout on real Android phones.
