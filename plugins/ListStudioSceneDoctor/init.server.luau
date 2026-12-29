@@ -131,9 +131,9 @@ anchorButton.Activated:Connect(function()
         end
     end
     ChangeHistoryService:SetWaypoint("ListStudio: закрепить выбранные детали")
-    report.Text = "Готово: закреплено деталей — " .. changed
-        .. ". Действие можно отменить через Undo.\n\n" .. lastScan
     scan()
+    report.Text = "Готово: закреплено деталей — " .. changed
+        .. ". Действие можно отменить через Undo.\n\n" .. report.Text
 end)
 
 button.Click:Connect(function()
