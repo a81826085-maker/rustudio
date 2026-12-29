@@ -221,7 +221,7 @@ javac \
 
 # 6. Compile & link resources + assets into base APK with aapt2.
 echo "==> Packaging APK with aapt2"
-"$BUILD_TOOLS/aapt2" compile --dir "$STAGE/res" -o "$STAGE/res.zip"
+"$BUILD_TOOLS/aapt2" compile --no-crunch --dir "$STAGE/res" -o "$STAGE/res.zip"
 "$BUILD_TOOLS/aapt2" link \
     -o "$STAGE/unaligned.apk" \
     -I "$ANDROID_JAR" \
