@@ -16,6 +16,10 @@ plugins/
 
 Single `.luau` / `.lua` / `.rbxm` / `.rbxmx` files directly inside `plugins/` are also supported.
 
+## ListStudio additions
+
+- `ListStudioSceneDoctor/` adds an offline scene checker to the Plugins toolbar. It counts BaseParts, unanchored parts, nearly invisible parts, lights and scripts; it can select loose parts and explicitly anchor the selection. The anchoring operation creates undo waypoints.
+
 ## Minimal Vide plugin example
 
 ```lua
