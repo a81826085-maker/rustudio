@@ -16,11 +16,17 @@ Current catalog:
 
 - `catalog.json`: catalog metadata describing the Creator Marketplace,
   base Studio content and ListStudio's own content packs.
+- Declarative addon files under `addons/<id>/` are installed into the normal
+  user addon directory. The editor refreshes its addon registry when the
+  background sync finishes, so data-only themes, keymaps and snippet packs can
+  become available without another APK.
 - Future JSON catalogs, templates metadata, UI themes, tutorials and media
   can be added as data-only files through the same manifest.
 
 The native Rust/Android engine is **not** downloaded or executed from this feed.
-Native code changes ship through APK updates. Roblox Studio's compatible built-in
+Native code changes ship through APK updates. Cloud addon packages are limited
+to declarative TOML/JSON and media; executable Lua/Luau, JavaScript, WASM and
+native libraries are not accepted by the downloader. Roblox Studio's compatible built-in
 content is handled separately by the existing Studio content downloader, while
 the existing Asset Manager can browse and insert Creator Marketplace assets.
 
