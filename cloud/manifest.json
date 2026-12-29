@@ -8,8 +8,8 @@
     {
       "path": "catalog.json",
       "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/catalog.json",
-      "sha256": "121030887045491d321f4b3b058f4c11d2527048585b63e4b267ef214e7f0208",
-      "bytes": 1503
+      "sha256": "1017a49d0c0567d28161bf942bbf7bd10e071e819606cbff8d1cdea8669da4b1",
+      "bytes": 1931
     },
     {
       "path": "addons/liststudio-mobile-toolkit/addon.toml",
