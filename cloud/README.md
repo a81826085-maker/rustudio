@@ -1,32 +1,42 @@
 # ListStudio Cloud Core
 
-This repository hosts the signed-by-hash content manifest consumed by the Android
-bootstrapper. The bootstrapper downloads **data assets only** (JSON catalogs,
-templates, textures, sounds and other non-executable resources), verifies each
-file's BLAKE3 digest and installs it atomically in the app-private resource
-directory.
+This repository hosts the ListStudio data-only content feed.
 
-Native Rust/Android code is not downloaded or executed from this feed. Changes
-to native engine code still ship in a signed APK update. This avoids silently
-executing remote code and keeps the editor usable offline after the first sync.
+Android checks the manifest in the background after startup and downloads only
+listed resources. Every downloaded file is checked against its SHA-256 digest
+and exact byte count before it is installed in the app-private resource cache.
 
-## Feed
-
-The Android app reads:
-
+Feed:
 `https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/manifest.json`
 
-Each future `files` entry must have:
-- `path`: relative path under `cloud/`, with no parent traversal;
+Current catalog:
+`https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/catalog.json`
+
+## What is delivered
+
+- `catalog.json`: catalog metadata describing the Creator Marketplace,
+  base Studio content and ListStudio's own content packs.
+- Future JSON catalogs, templates metadata, UI themes, tutorials and media
+  can be added as data-only files through the same manifest.
+
+The native Rust/Android engine is **not** downloaded or executed from this feed.
+Native code changes ship through APK updates. Roblox Studio's compatible built-in
+content is handled separately by the existing Studio content downloader, while
+the existing Asset Manager can browse and insert Creator Marketplace assets.
+
+## Manifest rules
+
+Each file entry contains:
+- `path`: relative path under the app-private `resources/cloud/` directory;
 - `url`: HTTPS URL;
-- `blake3`: lowercase BLAKE3 digest of the exact downloaded bytes;
+- `sha256`: lowercase SHA-256 digest of the exact downloaded bytes;
 - `bytes`: expected byte count.
 
-The bootstrapper rejects oversized files, unsupported paths, non-HTTPS URLs,
-size mismatches and digest mismatches. Downloads use temporary files and are
-renamed into place only after verification.
+The bootstrapper rejects parent traversal, unsupported file extensions,
+non-HTTPS URLs, oversized files, size mismatches and digest mismatches. It
+writes to a temporary file and renames only after successful verification.
 
 ## Offline behaviour
 
-If the feed is unavailable, the app continues using the last verified cache
-and bundled resources. The manifest is checked again on a later launch.
+If the feed is unavailable, the editor continues with bundled resources and
+the last verified cache. The feed is checked again on a later launch.
