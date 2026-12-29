@@ -72,6 +72,11 @@ pub fn android_main(app: AndroidApp) {
     );
     rustudio_core::thermal::init();
 
+    // Mobile GPU drivers can crash when startup pipelines/resources are
+    // created concurrently. Use the conservative single-threaded path before
+    // eframe creates the renderer; this applies to all Android GPU vendors.
+    rustudio::configure_android_gpu_safety();
+
     log::info!(
         target: "rustudio::android",
         "Starting Rustudio Android (sid={}, test_loop={})",
