@@ -2,10 +2,11 @@
 # Builds a signed Android APK for Rustudio using the Android SDK/NDK directly
 # (no Gradle required).
 
-#   tools/android/build-apk.sh                 # arm64-v8a release APK (real devices)
-#   tools/android/build-apk.sh --arm32         # armeabi-v7a 32-bit ARM release APK
-#   tools/android/build-apk.sh --x86_64        # x86_64 APK (defaults to fast `agent` profile locally; pass --release for LTO)
-#   tools/android/build-apk.sh --universal     # arm64-v8a + x86_64 APK
+#   tools/android/build-apk.sh                 # one universal ARM APK (arm64-v8a + armeabi-v7a)
+#   tools/android/build-apk.sh --arm64         # arm64-v8a-only APK (maintenance/debug)
+#   tools/android/build-apk.sh --arm32         # armeabi-v7a-only APK (maintenance/debug)
+#   tools/android/build-apk.sh --x86_64        # x86_64-only APK (emulator/debug)
+#   tools/android/build-apk.sh --universal     # one APK containing both common Android ARM ABIs
 #   tools/android/build-apk.sh --profile agent # faster incremental build profile
 #   tools/android/build-apk.sh --release       # force release-android LTO profile
 
@@ -15,8 +16,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 
-ABIS=("arm64-v8a")
-OUT_SUFFIX="arm64-v8a"
+ABIS=("arm64-v8a" "armeabi-v7a")
+OUT_SUFFIX="universal"
 PROFILE="release-android"
 EXPLICIT_PROFILE=0
 LOCKED="--locked"
@@ -36,7 +37,7 @@ while [ "$#" -gt 0 ]; do
             OUT_SUFFIX="x86_64"
             ;;
         --universal)
-            ABIS=("arm64-v8a" "x86_64")
+            ABIS=("arm64-v8a" "armeabi-v7a")
             OUT_SUFFIX="universal"
             ;;
         --profile)
