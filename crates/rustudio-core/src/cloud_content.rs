@@ -40,18 +40,21 @@ struct ManifestFile {
 /// Start a non-blocking cloud content check. Failure is deliberately non-fatal:
 /// bundled resources and the last verified cache remain available offline.
 #[cfg(not(target_arch = "wasm32"))]
-pub fn start_background_sync(resource_root: PathBuf) {
-    let _ = std::thread::Builder::new()
+pub fn start_background_sync(resource_root: PathBuf) -> Option<std::thread::JoinHandle<()>> {
+    std::thread::Builder::new()
         .name("liststudio-cloud-sync".into())
         .spawn(move || {
             if let Err(error) = sync(&resource_root) {
                 log::warn!(target: "liststudio::cloud", "Cloud content sync skipped: {error}");
             }
-        });
+        })
+        .ok()
 }
 
 #[cfg(target_arch = "wasm32")]
-pub fn start_background_sync(_resource_root: std::path::PathBuf) {}
+pub fn start_background_sync(_resource_root: std::path::PathBuf) -> Option<std::thread::JoinHandle<()>> {
+    None
+}
 
 #[cfg(not(target_arch = "wasm32"))]
 fn sync(resource_root: &Path) -> Result<(), String> {
