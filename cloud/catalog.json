@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "product": "ListStudio",
+  "catalog_version": "1.0.0",
+  "sections": [
+    {
+      "id": "creator-marketplace",
+      "title": "Библиотека ассетов",
+      "status": "available",
+      "provider": "Roblox Creator Marketplace",
+      "asset_types": ["models", "meshes", "images", "audio", "animations", "packages", "fonts", "plugins", "places"],
+      "integration": "native-asset-manager"
+    },
+    {
+      "id": "studio-content",
+      "title": "Базовые ресурсы редактора",
+      "status": "available",
+      "provider": "Roblox deployment CDN",
+      "asset_groups": ["avatars", "fonts", "sky", "sounds", "textures", "models", "terrain", "scripts", "reflection-metadata"],
+      "integration": "native-studio-content-downloader",
+      "download_policy": "background-first-launch-cache-offline"
+    },
+    {
+      "id": "liststudio-cloud",
+      "title": "Ресурсы ListStudio",
+      "status": "ready-for-content",
+      "asset_groups": ["templates", "materials", "ui-themes", "tutorials", "sample-projects"],
+      "download_policy": "manifest-hash-verified-cache"
+    }
+  ],
+  "platform": {
+    "native_code_updates": "apk-only",
+    "remote_executable_code": false,
+    "offline_cache": true,
+    "integrity": "sha256"
+  }
+}
