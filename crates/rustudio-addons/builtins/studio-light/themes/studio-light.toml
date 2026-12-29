@@ -1,5 +1,5 @@
 id = "rustudio.studio-light"
-name = "Studio Light"
+name = "ListStudio Light"
 appearance = "light"
 
 [colors]
@@ -12,13 +12,13 @@ active_tab = "#dce3f0"
 divider = "#cfd4dc"
 text = "#1b1d22"
 text_dim = "#5c6270"
-accent = "#1d5bff"
-select = "#0074e8"
-select_bg = "#cce2ff"
-hover_bg = "#e4e8f0"
-hover_3d = "#38a3ff"
+accent = "#159447"
+select = "#168f4b"
+select_bg = "#ccefd8"
+hover_bg = "#e2f2e8"
+hover_3d = "#28a85c"
 faint_bg = "#f7f8fa"
-info = "#1d5bff"
+info = "#168f4b"
 warn = "#b57400"
 error = "#cc2b2b"
 success = "#1d8a46"
@@ -33,9 +33,9 @@ device_bezel_feature = "#1e1e1e"
 device_chip_bg = "#d8dce4"
 
 [metrics]
-corner_radius_window = 3
-corner_radius_widget = 2
+corner_radius_window = 8
+corner_radius_widget = 6
 item_spacing = [6.0, 4.0]
-button_padding = [6.0, 2.0]
-tab_bar_height = 24.0
+button_padding = [10.0, 5.0]
+tab_bar_height = 30.0
 dock_separator_width = 2.0
