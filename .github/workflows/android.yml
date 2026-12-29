@@ -1,7 +1,15 @@
 name: Android APK
 
-# Manual trigger only so private repo runs never burn Actions minutes on normal pushes.
+# Build Android automatically after app/source changes; manual ABI selection remains available.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '**.rs'
+      - '**.toml'
+      - 'tools/android/**'
+      - 'assets/**'
+      - '.github/workflows/android.yml'
   workflow_dispatch:
     inputs:
       abi:
