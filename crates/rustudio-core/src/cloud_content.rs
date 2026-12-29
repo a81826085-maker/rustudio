@@ -6,6 +6,8 @@
 #[cfg(not(target_arch = "wasm32"))]
 use std::io::Read;
 #[cfg(not(target_arch = "wasm32"))]
+use sha2::Digest;
+#[cfg(not(target_arch = "wasm32"))]
 use std::path::{Component, Path, PathBuf};
 
 const MANIFEST_URL: &str = "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/manifest.json";
@@ -20,6 +22,8 @@ struct Manifest {
     product: String,
     channel: String,
     version: String,
+    #[serde(default)]
+    min_app_version: Option<String>,
     #[serde(default)]
     files: Vec<ManifestFile>,
 }
@@ -67,6 +71,11 @@ fn sync(resource_root: &Path) -> Result<(), String> {
     if manifest.schema != 1 || manifest.product != "ListStudio" {
         return Err("unsupported cloud manifest".into());
     }
+    if let Some(minimum) = manifest.min_app_version.as_deref() {
+        if !version_at_least(env!("CARGO_PKG_VERSION"), minimum) {
+            return Err(format!("cloud content requires ListStudio {minimum} or newer"));
+        }
+    }
     log::info!(
         target: "liststudio::cloud",
         "Cloud feed {} / {} ({} files)",
@@ -103,7 +112,7 @@ fn sync(resource_root: &Path) -> Result<(), String> {
         let destination = cloud_root.join(relative);
         if std::fs::read(&destination).ok().is_some_and(|existing| {
             existing.len() as u64 == entry.bytes
-                && blake3::hash(&existing).to_hex().as_str().eq_ignore_ascii_case(&entry.blake3)
+                && format!("{:x}", sha2::Sha256::digest(&existing)).eq_ignore_ascii_case(&entry.blake3)
         }) {
             continue;
         }
@@ -120,7 +129,7 @@ fn sync(resource_root: &Path) -> Result<(), String> {
             .read_to_end(&mut data)
             .map_err(|e| format!("read failed for {}: {e}", entry.path))?;
         if data.len() as u64 != entry.bytes
-            || !blake3::hash(&data).to_hex().as_str().eq_ignore_ascii_case(&entry.blake3)
+            || !format!("{:x}", sha2::Sha256::digest(&data)).eq_ignore_ascii_case(&entry.blake3)
         {
             return Err(format!("integrity check failed for {}", entry.path));
         }
@@ -139,4 +148,17 @@ fn sync(resource_root: &Path) -> Result<(), String> {
     std::fs::create_dir_all(&cloud_root).map_err(|e| e.to_string())?;
     std::fs::write(marker, format!("{}\n", manifest.version)).map_err(|e| e.to_string())?;
     Ok(())
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn version_at_least(current: &str, minimum: &str) -> bool {
+    fn parts(s: &str) -> Vec<u64> {
+        s.split('.').map(|p| p.parse::<u64>().unwrap_or(0)).collect()
+    }
+    let mut a = parts(current);
+    let mut b = parts(minimum);
+    let n = a.len().max(b.len());
+    a.resize(n, 0);
+    b.resize(n, 0);
+    a >= b
 }
