@@ -50,7 +50,7 @@ pub fn android_main(app: AndroidApp) {
             app.activity_as_ptr(),
             files_dir,
             cache_dir,
-            resource_dir,
+            resource_dir.clone(),
         );
     }
 
