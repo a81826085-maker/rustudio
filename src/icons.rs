@@ -3,7 +3,7 @@
 use egui::{Painter, Rect, Sense, Vec2};
 
 /// The same embedded artwork is used in the chrome and native window icon.
-const LOGO_PNG: &[u8] = include_bytes!("../assets/icons/rustudio-256.png");
+const LOGO_PNG: &[u8] = include_bytes!("../assets/icons/liststudio-green-icon-64.png");
 /// Compact 64x64 December logo variant (~8 KB) used for the corner logo and window icon.
 const CHRISTMAS_LOGO_PNG: &[u8] = LOGO_PNG;
 
@@ -16,8 +16,8 @@ pub fn paint_menu_logo(p: &Painter, badge: Rect) {
     } else {
         rustudio_engine::theme::text()
     };
-    paint_logo_texture(p, r, "rustudio-menu-logo", tint, || {
-        let mut icon = image::load_from_memory(LOGO_PNG).expect("embedded Rustudio icon").to_rgba8();
+    paint_logo_texture(p, r, "liststudio-menu-logo", tint, || {
+        let mut icon = image::load_from_memory(LOGO_PNG).expect("embedded ListStudio icon").to_rgba8();
         for pixel in icon.pixels_mut() {
             let [r, g, b, a] = pixel.0;
             let value = r.max(g).max(b);
@@ -28,7 +28,7 @@ pub fn paint_menu_logo(p: &Painter, badge: Rect) {
 }
 
 pub fn paint_logo(p: &Painter, r: Rect) {
-    paint_logo_texture(p, r, "rustudio-app-icon", egui::Color32::WHITE, || logo_rgba(64));
+    paint_logo_texture(p, r, "liststudio-app-icon", egui::Color32::WHITE, || logo_rgba(64));
 }
 
 fn paint_logo_texture(p: &Painter, r: Rect, name: &'static str, tint: egui::Color32, rgba: impl FnOnce() -> Vec<u8>) {
@@ -96,7 +96,7 @@ pub fn paint_class_icon(p: &Painter, r: Rect, class: &str) {
 
 /// Paints an instance icon in Explorer, checking active Icon Pack overrides
 /// first (including runtime Modern/Classic Studio icons) before falling back to
-/// RusTudio's bundled primitive shape artwork and Tabler class glyphs.
+/// ListStudio's bundled primitive shape artwork and Tabler class glyphs.
 pub fn paint_instance_icon(p: &Painter, r: Rect, class: &str, shape: Option<u32>) {
     paint_instance_icon_tinted(p, r, class, shape, None);
 }
