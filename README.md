@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icons/rustudio-256.png" width="128" alt="rustudio icon">
+  <img src="assets/icons/liststudio-green-icon-64.png" width="128" alt="ListStudio green app icon">
 </p>
 
 <h1 align="center">ListStudio</h1>
