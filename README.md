@@ -71,8 +71,12 @@ and GUIs, without Wine.
   Classic Studio Icon packs, Modern Color Picker, and custom Luau/declarative
   addons), and Toolbox search for the Creator Store and your inventory.
 - **Roblox account & Team Create:** open, save and publish places (including
-  sub-places), load assets and avatars, use DataStores, and join live Team
-  Create with two-way 3D comments (`AnnotationsService`, `C`).
+  sub-places), load assets and avatars, use DataStores, and collaborate in live
+  Roblox Team Create sessions. Manage collaborators and Play/Edit permissions,
+  see online editors and their viewport presence, follow collaborator cameras,
+  and synchronize instance, property, attribute, terrain, and script changes.
+  Mobile sessions maintain background keepalive. Read-only Safe mode and local
+  draft commit/discard are available. See [Team Create documentation](docs/TEAMCREATE.md).
 - **AI Assistant & MCP server:** built-in AI Assistant (Roblox Studio Assistant
   and BYOK providers) that loads your own skills from
   `rustudio/skills/<name>/SKILL.md` in your local data folder (on Linux
