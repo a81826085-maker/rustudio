@@ -66,13 +66,11 @@ pub fn android_main(app: AndroidApp) {
     // and tees every record to Android `logcat`, `Android/data/.../files/Logs/`,
     // and early-release auto-telemetry.
     rustudio_core::diagnostics::init();
-    // Bootstrap the data-only content layer before constructing the editor.
-    // The executable engine stays in the APK; assets/catalogs/add-ons live in
-    // the verified app-private cache and can update independently.
-    if let Err(error) = rustudio_core::cloud_content::bootstrap_required(&resource_dir) {
-        log::error!(target: "liststudio::cloud", "Required content bootstrap failed: {error}");
-        rustudio_core::android_ffi::alert("ListStudio needs an internet connection", &error);
-        return;
+    // Never block the first frame on network access. The API reference is
+    // bundled (compressed) for reliable offline startup; catalogs and add-ons
+    // refresh in the background after the native engine begins initializing.
+    if rustudio_core::cloud_content::start_background_sync(resource_dir.clone()).is_none() {
+        log::warn!(target: "liststudio::cloud", "Could not start background content sync");
     }
     rustudio_core::android_telemetry::init(
         env!("CARGO_PKG_VERSION"),
