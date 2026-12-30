@@ -267,13 +267,10 @@ pub fn resource(name: &str) -> PathBuf {
     #[cfg(target_os = "android")]
     {
         if let Some(dir) = crate::android_ffi::resource_dir() {
-            // Prefer the bundled resource for compatibility, then fall back
-            // to a verified cloud copy in app-private storage. This lets
-            // future core builds omit large data files from the APK without
-            // changing callers of paths::resource().
-            // A verified cloud resource may be newer than the copy shipped
-            // in the APK. Prefer it when present; otherwise retain the bundled
-            // resource as the offline/first-launch fallback.
+            // Prefer the verified cloud copy when present. The bundled copy
+            // remains the first-launch/offline fallback until the Android
+            // bootstrap can guarantee required resources before editor startup.
+            // Callers keep using paths::resource() regardless of storage source.
             let cloud = dir.join("cloud").join(name);
             if cloud.is_file() {
                 return cloud;
