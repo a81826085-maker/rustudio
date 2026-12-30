@@ -98,7 +98,7 @@ fn gui_target(doc: &rustudio_core::doc::Document) -> Option<Ref> {
 }
 
 /// A submenu title, indented like the items beside it (their check column).
-pub(crate) fn sub_label(label: &str) -> egui::RichText {
+pub(crate) fn sub_label(label: &'static str) -> egui::RichText {
     RichText::new(format!("\u{2007}\u{2007}\u{2007}{}", crate::locale::tr(label))).size(13.0)
 }
 
