@@ -54,7 +54,7 @@ pub fn configure(ctx: &egui::Context) {
         let panel_dark = rustudio_engine::theme::panel_dark();
         let text = rustudio_engine::theme::text();
         let text_dim = rustudio_engine::theme::text_dim();
-        let radius = egui::CornerRadius::same(7);
+        let radius = egui::CornerRadius::same(10);
         let v = &mut style.visuals;
         v.dark_mode = rustudio_engine::theme::is_dark();
         v.hyperlink_color = select;
@@ -86,8 +86,8 @@ pub fn configure(ctx: &egui::Context) {
         v.widgets.open.corner_radius = radius;
         v.widgets.open.weak_bg_fill = rustudio_engine::theme::select_bg();
         v.widgets.open.fg_stroke = Stroke::new(1.0, accent);
-        style.spacing.button_padding = egui::vec2(10.0, 6.0);
-        style.spacing.item_spacing = egui::vec2(8.0, 6.0);
+        style.spacing.button_padding = egui::vec2(12.0, 8.0);
+        style.spacing.item_spacing = egui::vec2(10.0, 8.0);
         if let Some(s) = &chrome.popup_shadow {
             v.popup_shadow = egui::epaint::Shadow {
                 offset: s.offset,
