@@ -206,18 +206,9 @@ for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
     base64 --decode "$ICON_B64" > "$STAGE/res/mipmap-$density/ic_launcher.webp"
 done
 
-# 4. Stage bundled runtime resources (extracted on launch by RustudioActivity).
-# Keep the large Roblox API reference compressed inside the APK.
-# RustudioActivity expands it into app-private storage on first launch.
-gzip -9 -c "$ROOT/api-dump.json" > "$STAGE/assets/resources/api-dump.json.gz"
-gzip -t "$STAGE/assets/resources/api-dump.json.gz"
-ORIGINAL_API_BYTES=$(wc -c < "$ROOT/api-dump.json")
-COMPRESSED_API_BYTES=$(wc -c < "$STAGE/assets/resources/api-dump.json.gz")
-if [ "$COMPRESSED_API_BYTES" -ge "$ORIGINAL_API_BYTES" ]; then
-    echo "API reference compression did not reduce size" >&2
-    exit 1
-fi
-echo "==> API reference: $ORIGINAL_API_BYTES -> $COMPRESSED_API_BYTES bytes (gzip)"
+# 4. Stage optional bundled resources. The Roblox API reference and the
+# ListStudio content catalog are bootstrapped from the verified cloud feed on
+# first launch, keeping the APK as a native editor core rather than an asset pack.
 if [ -d "$ROOT/plugins" ]; then
     cp -R "$ROOT/plugins" "$STAGE/assets/resources/plugins"
 fi
