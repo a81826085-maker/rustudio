@@ -14,6 +14,7 @@ Current catalog:
 
 ## What is delivered
 
+- `api-dump.json`: the Roblox API reference is mirrored through the hash-verified cloud feed. Android prefers this verified cache when available; the compressed APK copy remains as a first-launch/offline fallback until a blocking bootstrap screen is implemented.
 - `catalog.json`: catalog metadata describing the Creator Marketplace,
   base Studio content and ListStudio's own content packs.
 - Declarative addon files under `addons/<id>/` are installed into the normal
