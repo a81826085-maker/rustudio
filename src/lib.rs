@@ -79,6 +79,7 @@ pub mod hypr;
 mod beta_features;
 pub mod studio_import;
 pub mod studio_settings;
+pub mod locale;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod fidelity;
 #[cfg(not(target_arch = "wasm32"))]
