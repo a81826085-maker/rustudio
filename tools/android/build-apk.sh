@@ -207,7 +207,9 @@ for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
 done
 
 # 4. Stage bundled runtime resources (extracted on launch by RustudioActivity).
-cp "$ROOT/api-dump.json" "$STAGE/assets/resources/api-dump.json"
+# Keep the large Roblox API reference compressed inside the APK.
+# RustudioActivity expands it into app-private storage on first launch.
+gzip -9 -c "$ROOT/api-dump.json" > "$STAGE/assets/resources/api-dump.json.gz"
 if [ -d "$ROOT/plugins" ]; then
     cp -R "$ROOT/plugins" "$STAGE/assets/resources/plugins"
 fi
