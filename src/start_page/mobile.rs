@@ -98,7 +98,7 @@ struct MobileCardSize {
 
 fn mobile_grid_metrics(avail_w: f32, compact: bool) -> (usize, MobileCardSize) {
     let avail = avail_w.max(200.0);
-    let gap = if compact { 10.0 } else { 12.0 };
+    let gap = if compact { 12.0 } else { 14.0 };
     let cols = if avail < 260.0 {
         1
     } else if avail < 520.0 {
@@ -120,9 +120,9 @@ fn mobile_grid_metrics(avail_w: f32, compact: bool) -> (usize, MobileCardSize) {
         h: thumb_h + footer_h,
         thumb_h,
         gap,
-        radius: 12,
-        title_pt: if compact { 14.0 } else { 14.5 },
-        sub_pt: if compact { 11.5 } else { 12.0 },
+        radius: 16,
+        title_pt: if compact { 14.0 } else { 15.0 },
+        sub_pt: if compact { 11.5 } else { 12.5 },
     };
     (cols, cs)
 }
@@ -259,7 +259,7 @@ fn paint_mobile_card(
     };
     p.rect_stroke(r, cr, stroke, StrokeKind::Inside);
 
-    let pad_x = 10.0;
+    let pad_x = 12.0;
     let max_text_w = (r.width() - pad_x * 2.0).max(40.0);
     let title_font = FontId::proportional(cs.title_pt);
     let title_str = elide(&p, title, &title_font, max_text_w);
