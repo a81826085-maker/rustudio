@@ -1,6 +1,7 @@
 name: Android APK
 
 # One compact ARM64 APK for modern Android phones.
+# Build artifacts are generated from the exact pushed commit.
 on:
   push:
     branches: [main]
