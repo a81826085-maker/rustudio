@@ -170,6 +170,83 @@ fn sync(resource_root: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// A locally installed ListStudio cloud add-on. Only packages in the
+/// ListStudio namespace are exposed here; user-created add-ons are untouched.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct InstalledCloudAddon {
+    pub id: String,
+    pub directory: std::path::PathBuf,
+    pub bytes: u64,
+}
+
+/// Enumerate installed ListStudio cloud add-ons without scanning or modifying
+/// user-created add-ons. A package is recognized by its addon.toml manifest.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn installed_cloud_addons() -> Vec<InstalledCloudAddon> {
+    let root = crate::paths::addons();
+    let Ok(entries) = std::fs::read_dir(&root) else { return Vec::new() };
+    let mut found = Vec::new();
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let Some(id) = path.file_name().and_then(|v| v.to_str()).map(str::to_owned) else { continue };
+        if !id.starts_with("liststudio-") || !path.is_dir() || !path.join("addon.toml").is_file() {
+            continue;
+        }
+        let bytes = directory_bytes(&path);
+        found.push(InstalledCloudAddon { id, directory: path, bytes });
+    }
+    found.sort_by(|a, b| a.id.cmp(&b.id));
+    found
+}
+
+#[cfg(target_arch = "wasm32")]
+pub fn installed_cloud_addons() -> Vec<InstalledCloudAddon> { Vec::new() }
+
+/// Remove only a ListStudio-managed cloud add-on. Returns false when it is
+/// absent; rejects paths and IDs outside the reserved namespace.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn remove_cloud_addon(id: &str) -> Result<bool, String> {
+    if !valid_cloud_addon_id(id) {
+        return Err("invalid ListStudio cloud add-on ID".into());
+    }
+    let path = crate::paths::addons().join(id);
+    if !path.exists() { return Ok(false); }
+    if !path.is_dir() || !path.join("addon.toml").is_file() {
+        return Err("refusing to remove a directory that is not a ListStudio cloud add-on".into());
+    }
+    std::fs::remove_dir_all(path).map_err(|e| format!("could not remove cloud add-on: {e}"))?;
+    Ok(true)
+}
+
+#[cfg(target_arch = "wasm32")]
+pub fn remove_cloud_addon(_id: &str) -> Result<bool, String> {
+    Err("cloud add-on management is unavailable on this platform".into())
+}
+
+fn valid_cloud_addon_id(id: &str) -> bool {
+    id.starts_with("liststudio-")
+        && id.len() <= 80
+        && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+        && !id.ends_with('-')
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn directory_bytes(path: &Path) -> u64 {
+    let Ok(entries) = std::fs::read_dir(path) else { return 0 };
+    entries.flatten().fold(0_u64, |sum, entry| {
+        let p = entry.path();
+        let size = if p.is_dir() {
+            directory_bytes(&p)
+        } else {
+            std::fs::metadata(&p).map(|m| m.len()).unwrap_or(0)
+        };
+        sum.saturating_add(size)
+    })
+}
+
+#[cfg(target_arch = "wasm32")]
+fn directory_bytes(_path: &std::path::Path) -> u64 { 0 }
+
 #[cfg(not(target_arch = "wasm32"))]
 fn version_at_least(current: &str, minimum: &str) -> bool {
     fn parts(s: &str) -> Vec<u64> {
