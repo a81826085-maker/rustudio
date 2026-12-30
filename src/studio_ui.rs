@@ -37,12 +37,12 @@ impl RibbonTab {
     ];
     pub fn label(self) -> &'static str {
         match self {
-            RibbonTab::Home => "Home",
-            RibbonTab::Model => "Model",
-            RibbonTab::Avatar => "Avatar",
-            RibbonTab::Ui => "UI",
-            RibbonTab::Script => "Script",
-            RibbonTab::Plugins => "Plugins",
+            RibbonTab::Home => crate::locale::tr("Home"),
+            RibbonTab::Model => crate::locale::tr("Model"),
+            RibbonTab::Avatar => crate::locale::tr("Avatar"),
+            RibbonTab::Ui => crate::locale::tr("UI"),
+            RibbonTab::Script => crate::locale::tr("Script"),
+            RibbonTab::Plugins => crate::locale::tr("Plugins"),
         }
     }
 }
@@ -60,10 +60,10 @@ impl RunType {
     pub const ALL: [RunType; 4] = [RunType::Test, RunType::TestHere, RunType::Run, RunType::ServerClients];
     pub fn label(self) -> &'static str {
         match self {
-            RunType::Test => "Test",
-            RunType::TestHere => "Test Here",
-            RunType::Run => "Run",
-            RunType::ServerClients => "Server & Clients",
+            RunType::Test => crate::locale::tr("Test"),
+            RunType::TestHere => crate::locale::tr("Test Here"),
+            RunType::Run => crate::locale::tr("Run"),
+            RunType::ServerClients => crate::locale::tr("Server & Clients"),
         }
     }
     pub fn available(self) -> bool {
