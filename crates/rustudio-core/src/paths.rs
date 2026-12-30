@@ -271,13 +271,16 @@ pub fn resource(name: &str) -> PathBuf {
             // to a verified cloud copy in app-private storage. This lets
             // future core builds omit large data files from the APK without
             // changing callers of paths::resource().
-            let bundled = dir.join(name);
-            if bundled.is_file() {
-                return bundled;
-            }
+            // A verified cloud resource may be newer than the copy shipped
+            // in the APK. Prefer it when present; otherwise retain the bundled
+            // resource as the offline/first-launch fallback.
             let cloud = dir.join("cloud").join(name);
             if cloud.is_file() {
                 return cloud;
+            }
+            let bundled = dir.join(name);
+            if bundled.is_file() {
+                return bundled;
             }
         }
     }
