@@ -1802,7 +1802,11 @@ impl Editor {
             };
             crate::studio_settings::set_live([instances, players, models, 0]);
         }
+        let language_picker_open = self.ui.studio_settings.open;
         self.ui.studio_settings.ui(ctx);
+        if language_picker_open {
+            crate::locale::show_settings(ctx);
+        }
         if self.ui.beta_features.as_mut().is_some_and(|dialog| dialog.show(ctx)) {
             self.ui.beta_features = None;
         }
