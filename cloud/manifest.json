@@ -2,7 +2,7 @@
   "schema": 1,
   "product": "ListStudio",
   "channel": "stable",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "min_app_version": "0.11.4",
   "files": [
     {
@@ -14,8 +14,8 @@
     {
       "path": "catalog.json",
       "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/catalog.json",
-      "sha256": "1017a49d0c0567d28161bf942bbf7bd10e071e819606cbff8d1cdea8669da4b1",
-      "bytes": 1931
+      "sha256": "e069a2b423420d23a050ebe9b50ae045c2c44ce73c099d31724b312ba6505c97",
+      "bytes": 2304
     },
     {
       "path": "addons/liststudio-mobile-toolkit/addon.toml",
