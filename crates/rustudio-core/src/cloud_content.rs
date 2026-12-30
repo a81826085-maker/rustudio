@@ -14,6 +14,8 @@ const MANIFEST_URL: &str = "https://raw.githubusercontent.com/a81826085-maker/ru
 const MAX_MANIFEST_BYTES: u64 = 256 * 1024;
 const MAX_FILE_BYTES: u64 = 32 * 1024 * 1024;
 const MAX_TOTAL_BYTES: u64 = 128 * 1024 * 1024;
+const REQUIRED_API_BYTES: u64 = 8_070_042;
+const REQUIRED_API_SHA256: &str = "f1e6720679690320687757706e57989f71fb5e1b3714142dda85da6bf399b68d";
 
 #[cfg(not(target_arch = "wasm32"))]
 #[derive(serde::Deserialize)]
@@ -44,7 +46,10 @@ struct ManifestFile {
 #[cfg(not(target_arch = "wasm32"))]
 pub fn bootstrap_required(resource_root: &Path) -> Result<(), String> {
     let api = resource_root.join("cloud/api-dump.json");
-    let valid_cached = api.is_file() && std::fs::metadata(&api).map(|m| m.len() > 0).unwrap_or(false);
+    let valid_cached = std::fs::read(&api).ok().is_some_and(|bytes| {
+        bytes.len() as u64 == REQUIRED_API_BYTES
+            && format!("{:x}", sha2::Sha256::digest(&bytes)).eq_ignore_ascii_case(REQUIRED_API_SHA256)
+    });
     if !valid_cached {
         sync(resource_root)?;
     } else {
@@ -52,7 +57,11 @@ pub fn bootstrap_required(resource_root: &Path) -> Result<(), String> {
         // If the network is unavailable, the current cache remains intact.
         let _ = sync(resource_root);
     }
-    if !api.is_file() || std::fs::metadata(&api).map(|m| m.len() == 0).unwrap_or(true) {
+    let valid_after_sync = std::fs::read(&api).ok().is_some_and(|bytes| {
+        bytes.len() as u64 == REQUIRED_API_BYTES
+            && format!("{:x}", sha2::Sha256::digest(&bytes)).eq_ignore_ascii_case(REQUIRED_API_SHA256)
+    });
+    if !valid_after_sync {
         return Err("ListStudio could not download its required editor data. Connect to the internet and try again.".into());
     }
     Ok(())
