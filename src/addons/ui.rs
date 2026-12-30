@@ -329,45 +329,79 @@ impl ManageAddonsDialog {
     // ------------------------------------------------------------------ ListStudio Cloud Modules
 
     fn draw_cloud_tab(&mut self, ui: &mut egui::Ui) {
-        ui.heading("ListStudio Cloud Modules");
-        ui.label(RichText::new("Дополнения загружаются отдельно от APK и остаются доступны офлайн.").small().color(theme::text_dim()));
-        ui.add_space(8.0);
-        ui.horizontal(|ui| {
-            if ui.button("Проверить установленные").clicked() {
-                self.status = Some((false, "Список облачных дополнений обновлён.".into()));
-            }
-            ui.label(RichText::new("Обновления ресурсов проверяются при запуске приложения.").small().color(theme::text_dim()));
-        });
-        ui.separator();
+        ui.heading("ListStudio Cloud");
+        ui.label(
+            RichText::new("Дополнительные ресурсы хранятся отдельно от APK. После загрузки они доступны офлайн.")
+                .small()
+                .color(theme::text_dim()),
+        );
+        ui.add_space(10.0);
+
         let addons = rustudio_core::cloud_content::installed_cloud_addons();
-        if addons.is_empty() {
-            ui.add_space(12.0);
-            ui.label(RichText::new("Пока нет установленных облачных модулей.").color(theme::text_dim()));
-            ui.label(RichText::new("Подключите интернет и перезапустите ListStudio, чтобы проверить облачный каталог.").small().color(theme::text_dim()));
-            return;
-        }
-        egui::ScrollArea::vertical().show(ui, |ui| {
-            for addon in addons {
-                egui::Frame::group(ui.style()).show(ui, |ui| {
-                    ui.set_width(ui.available_width());
-                    ui.horizontal(|ui| {
-                        ui.label(RichText::new(&addon.id).strong());
-                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                            if ui.button(RichText::new("Удалить").color(theme::error())).clicked() {
-                                match rustudio_core::cloud_content::remove_cloud_addon(&addon.id) {
-                                    Ok(true) => self.status = Some((false, format!("Дополнение {} удалено. Перезапустите редактор для применения.", addon.id))),
-                                    Ok(false) => self.status = Some((true, "Дополнение уже отсутствует.".into())),
-                                    Err(error) => self.status = Some((true, error)),
-                                }
-                            }
-                        });
-                    });
-                    ui.label(RichText::new(format!("Размер: {:.1} КБ", addon.bytes as f64 / 1024.0)).small().color(theme::text_dim()));
-                    ui.label(RichText::new("Источник: ListStudio Cloud · проверка целостности SHA-256").small().color(theme::text_dim()));
+        let toolkit = addons.iter().find(|addon| addon.id == "liststudio-mobile-toolkit");
+
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal(|ui| {
+                ui.label(RichText::new("ListStudio Mobile Toolkit").strong());
+                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    if toolkit.is_some() {
+                        ui.label(RichText::new("УСТАНОВЛЕН").small().color(theme::select()));
+                    } else {
+                        ui.label(RichText::new("ДОСТУПЕН В ОБЛАКЕ").small().color(theme::text_dim()));
+                    }
                 });
-                ui.add_space(5.0);
+            });
+            ui.label("Набор мобильных заготовок Luau: серверные скрипты, LocalScript, Part, Touch, Tween, RemoteEvent, Raycast, DataStore и другие.");
+            ui.label(
+                RichText::new("12 шаблонов · только текстовые данные · без исполняемого кода дополнений")
+                    .small()
+                    .color(theme::text_dim()),
+            );
+            ui.add_space(5.0);
+            if let Some(addon) = toolkit {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new(format!("Размер: {:.1} КБ", addon.bytes as f64 / 1024.0)).small().color(theme::text_dim()));
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        if ui.button(RichText::new("Удалить").color(theme::error())).clicked() {
+                            match rustudio_core::cloud_content::remove_cloud_addon(&addon.id) {
+                                Ok(true) => self.status = Some((false, "Mobile Toolkit удалён. Перезапустите редактор.".into())),
+                                Ok(false) => self.status = Some((true, "Модуль уже отсутствует.".into())),
+                                Err(error) => self.status = Some((true, error)),
+                            }
+                        }
+                    });
+                });
+            } else {
+                ui.label(
+                    RichText::new("Модуль автоматически загружается при запуске и проверяется по SHA-256. Подключите интернет и перезапустите ListStudio.")
+                        .small()
+                        .color(theme::text_dim()),
+                );
             }
         });
+
+        ui.add_space(12.0);
+        ui.heading("Установленные модули");
+        if addons.is_empty() {
+            ui.label(RichText::new("Облачные модули ещё не установлены.").color(theme::text_dim()));
+        } else {
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                for addon in addons {
+                    egui::Frame::group(ui.style()).show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        ui.horizontal(|ui| {
+                            ui.label(RichText::new(&addon.id).strong());
+                            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                                ui.label(RichText::new(format!("{:.1} КБ", addon.bytes as f64 / 1024.0)).small().color(theme::text_dim()));
+                            });
+                        });
+                        ui.label(RichText::new("ListStudio Cloud · SHA-256 проверка").small().color(theme::text_dim()));
+                    });
+                    ui.add_space(5.0);
+                }
+            });
+        }
     }
 
     // ------------------------------------------------------------------ Tab 1: Addons (Package Manager)
