@@ -267,9 +267,17 @@ pub fn resource(name: &str) -> PathBuf {
     #[cfg(target_os = "android")]
     {
         if let Some(dir) = crate::android_ffi::resource_dir() {
-            let p = dir.join(name);
-            if p.exists() {
-                return p;
+            // Prefer the bundled resource for compatibility, then fall back
+            // to a verified cloud copy in app-private storage. This lets
+            // future core builds omit large data files from the APK without
+            // changing callers of paths::resource().
+            let bundled = dir.join(name);
+            if bundled.is_file() {
+                return bundled;
+            }
+            let cloud = dir.join("cloud").join(name);
+            if cloud.is_file() {
+                return cloud;
             }
         }
     }
