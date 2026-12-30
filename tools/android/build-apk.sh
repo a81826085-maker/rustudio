@@ -210,6 +210,14 @@ done
 # Keep the large Roblox API reference compressed inside the APK.
 # RustudioActivity expands it into app-private storage on first launch.
 gzip -9 -c "$ROOT/api-dump.json" > "$STAGE/assets/resources/api-dump.json.gz"
+gzip -t "$STAGE/assets/resources/api-dump.json.gz"
+ORIGINAL_API_BYTES=$(wc -c < "$ROOT/api-dump.json")
+COMPRESSED_API_BYTES=$(wc -c < "$STAGE/assets/resources/api-dump.json.gz")
+if [ "$COMPRESSED_API_BYTES" -ge "$ORIGINAL_API_BYTES" ]; then
+    echo "API reference compression did not reduce size" >&2
+    exit 1
+fi
+echo "==> API reference: $ORIGINAL_API_BYTES -> $COMPRESSED_API_BYTES bytes (gzip)"
 if [ -d "$ROOT/plugins" ]; then
     cp -R "$ROOT/plugins" "$STAGE/assets/resources/plugins"
 fi
