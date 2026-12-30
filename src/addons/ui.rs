@@ -223,6 +223,12 @@ impl ManageAddonsDialog {
                 "Keymaps & Snippets",
                 String::new(),
             ),
+            (
+                Section::Cloud,
+                "cloud-download",
+                "Cloud Modules",
+                format!("{}", rustudio_core::cloud_content::installed_cloud_addons().len()),
+            ),
         ];
 
         ui.spacing_mut().item_spacing.y = 3.0;
