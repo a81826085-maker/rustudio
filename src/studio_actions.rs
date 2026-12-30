@@ -2073,7 +2073,7 @@ impl Editor {
         self.ui.debug_report.show(ctx, &self.game.log);
     }
 
-    /// File > About rustudio.
+    /// File > About ListStudio.
     pub fn about_ui(&mut self, ctx: &egui::Context) {
         if !self.ui.about {
             return;
@@ -2081,7 +2081,7 @@ impl Editor {
         let mut open = true;
         let mut close_clicked = ctx.input(|i| i.key_pressed(egui::Key::Escape));
         let win_w = (ctx.content_rect().width() - 24.0).clamp(280.0, 380.0);
-        egui::Window::new("About rustudio")
+        egui::Window::new("About ListStudio")
             .id(egui::Id::new("about_rustudio_modal"))
             .open(&mut open)
             .collapsible(false)
@@ -2106,7 +2106,7 @@ impl Editor {
                     let title_font = egui::FontId::proportional(20.0);
                     let pill_font = egui::FontId::proportional(11.5);
                     let title_w = ui.fonts_mut(|f| {
-                        f.layout_no_wrap("rustudio".into(), title_font.clone(), theme::text())
+                        f.layout_no_wrap("ListStudio".into(), title_font.clone(), theme::text())
                             .size()
                             .x
                     });
@@ -2120,7 +2120,7 @@ impl Editor {
                     ui.horizontal(|ui| {
                         ui.add_space(lead);
                         ui.label(
-                            RichText::new("rustudio")
+                            RichText::new("ListStudio")
                                 .size(20.0)
                                 .strong()
                                 .color(theme::text()),
