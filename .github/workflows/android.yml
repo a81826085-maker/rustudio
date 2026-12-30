@@ -12,6 +12,7 @@ on:
       - 'tools/android/**'
       - 'assets/**'
       - 'plugins/**'
+      - 'cloud/**'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
@@ -67,11 +68,16 @@ jobs:
 
       - name: Verify APK contents
         run: |
-          APK=$(ls target/android/ListStudio-*-arm64-v8a.apk | head -n 1)
+          set -euo pipefail
+          APK=$(find target/android -maxdepth 1 -name 'ListStudio-*-arm64-v8a.apk' -print -quit)
+          test -n "$APK"
           test -f "$APK"
           unzip -l "$APK" | grep -q 'classes.dex'
           unzip -l "$APK" | grep -q 'assets/resources/api-dump.json.gz'
-          ! unzip -l "$APK" | grep -q 'assets/resources/api-dump.json
+          if unzip -l "$APK" | grep -q 'assets/resources/api-dump.json '; then
+            echo "Uncompressed API dump unexpectedly included"
+            exit 1
+          fi
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/librustudio_android.so'
           unzip -l "$APK" | grep -q 'ic_launcher.webp'
 
@@ -79,13 +85,5 @@ jobs:
         with:
           name: ListStudio-android-arm64-v8a
           path: target/android/ListStudio-*-arm64-v8a.apk
-          retention-days: 14
-
-          unzip -l "$APK" | grep -q 'lib/arm64-v8a/librustudio_android.so'
-          unzip -l "$APK" | grep -q 'ic_launcher.webp'
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ListStudio-android-arm64-v8a
-          path: target/android/ListStudio-*-arm64-v8a.apk
+          if-no-files-found: error
           retention-days: 14
