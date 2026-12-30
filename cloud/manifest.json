@@ -2,9 +2,15 @@
   "schema": 1,
   "product": "ListStudio",
   "channel": "stable",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "min_app_version": "0.11.4",
   "files": [
+    {
+      "path": "api-dump.json",
+      "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/api-dump.json",
+      "sha256": "89b78a3e6f66b80fcd6f19b36a3bd6b5af92050200486f747b465c34b8e9af19",
+      "bytes": 8204543
+    },
     {
       "path": "catalog.json",
       "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/catalog.json",
