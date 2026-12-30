@@ -2,31 +2,31 @@
   "schema": 1,
   "product": "ListStudio",
   "channel": "stable",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "min_app_version": "0.11.4",
   "files": [
     {
       "path": "api-dump.json",
       "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/api-dump.json",
-      "sha256": "89b78a3e6f66b80fcd6f19b36a3bd6b5af92050200486f747b465c34b8e9af19",
-      "bytes": 8204543
+      "sha256": "f1e6720679690320687757706e57989f71fb5e1b3714142dda85da6bf399b68d",
+      "bytes": 8070042
     },
     {
       "path": "catalog.json",
       "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/catalog.json",
-      "sha256": "e069a2b423420d23a050ebe9b50ae045c2c44ce73c099d31724b312ba6505c97",
+      "sha256": "2ac645a63e2ab9af5342c562a41e1862148f17af071cbb1c152eec77131b4be8",
       "bytes": 2304
     },
     {
       "path": "addons/liststudio-mobile-toolkit/addon.toml",
       "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/addons/liststudio-mobile-toolkit/addon.toml",
-      "sha256": "c97653079b5b8b4bd0fa96a3a67832675c08ba14adec3edf65ac8c03153fe142",
+      "sha256": "e06f1023975279d6aa8ea645ed40468aa9f073999103fa8173a92abd4c5a6fcc",
       "bytes": 375
     },
     {
       "path": "addons/liststudio-mobile-toolkit/snippets/mobile.json",
       "url": "https://raw.githubusercontent.com/a81826085-maker/rustudio/main/cloud/addons/liststudio-mobile-toolkit/snippets/mobile.json",
-      "sha256": "f467dce8eea8b417e272e2d2beb68aec7ea2e678775a12efe7452ffbffe662c6",
+      "sha256": "4dc6849f6e1b683210c55650afa28e3171e5b38c93b09bd18399daf6dc2b0bf1",
       "bytes": 3989
     }
   ]
