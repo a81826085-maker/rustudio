@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "ListStudio",
-  "catalog_version": "1.0.2",
+  "catalog_version": "1.1.0",
   "sections": [
     {
       "id": "api-reference",
@@ -79,6 +79,122 @@
       ],
       "install_policy": "automatic-on-first-launch-reload-after-download",
       "executable_code": false
+    },
+    {
+      "id": "game-templates",
+      "title": "Шаблоны игр",
+      "status": "planned",
+      "features": [
+        "Obby",
+        "Simulator",
+        "Horror",
+        "Survival",
+        "Tycoon",
+        "RPG",
+        "Blank project"
+      ],
+      "integration": "template-gallery"
+    },
+    {
+      "id": "terrain-studio",
+      "title": "Расширенный Terrain Editor",
+      "status": "native-existing",
+      "features": [
+        "Brush tools",
+        "Material painting",
+        "Region editing"
+      ],
+      "integration": "native-terrain-editor"
+    },
+    {
+      "id": "animation-studio",
+      "title": "Animation Studio",
+      "status": "native-existing",
+      "features": [
+        "Animation tracks",
+        "Keyframes",
+        "Rig editing"
+      ],
+      "integration": "native-animation-tools"
+    },
+    {
+      "id": "mobile-workspace",
+      "title": "Мобильная панель управления",
+      "status": "native-existing",
+      "features": [
+        "Touch controls",
+        "Compact layout",
+        "Mobile tool drawers"
+      ],
+      "integration": "native-mobile-ui"
+    },
+    {
+      "id": "multiplayer-test",
+      "title": "Multiplayer Test",
+      "status": "planned",
+      "features": [
+        "Local multi-client simulation",
+        "Server/client test sessions"
+      ],
+      "integration": "multiplayer-test-runner"
+    },
+    {
+      "id": "luau-pro",
+      "title": "Luau Pro",
+      "status": "planned",
+      "features": [
+        "Autocomplete",
+        "Inline diagnostics",
+        "Debugger",
+        "Quick fixes"
+      ],
+      "integration": "luau-editor"
+    },
+    {
+      "id": "cloud-projects",
+      "title": "Облачные проекты",
+      "status": "planned",
+      "features": [
+        "Autosave",
+        "Version history",
+        "Backups",
+        "Restore"
+      ],
+      "integration": "liststudio-cloud-projects"
+    },
+    {
+      "id": "ai-builder",
+      "title": "AI Builder",
+      "status": "planned",
+      "features": [
+        "Scene generation from text",
+        "Script scaffolding",
+        "Error explanations"
+      ],
+      "integration": "ai-builder"
+    },
+    {
+      "id": "game-analytics",
+      "title": "Game Analytics",
+      "status": "planned",
+      "features": [
+        "FPS and memory",
+        "Script performance",
+        "Network metrics",
+        "Crash reports"
+      ],
+      "integration": "analytics-dashboard"
+    },
+    {
+      "id": "liststudio-marketplace",
+      "title": "ListStudio Marketplace",
+      "status": "planned",
+      "features": [
+        "Publish models",
+        "Share plugins",
+        "Ratings and versions"
+      ],
+      "integration": "liststudio-marketplace"
     }
   ],
   "platform": {
