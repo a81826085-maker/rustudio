@@ -74,9 +74,17 @@ jobs:
           test -n "$APK"
           test -f "$APK"
           unzip -l "$APK" | grep -q 'classes.dex'
-          unzip -l "$APK" | grep -q 'assets/resources/api-dump.json.gz'
-          if unzip -l "$APK" | grep -q 'assets/resources/api-dump.json '; then
-            echo "Uncompressed API dump unexpectedly included"
+          if unzip -l "$APK" | grep -Eq 'assets/resources/api-dump.json(\.gz)?          unzip -l "$APK" | grep -q 'lib/arm64-v8a/librustudio_android.so'
+          unzip -l "$APK" | grep -q 'ic_launcher.webp'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ListStudio-android-arm64-v8a
+          path: target/android/ListStudio-*-arm64-v8a.apk
+          if-no-files-found: error
+          retention-days: 14
+; then
+            echo "Cloud-only API reference unexpectedly bundled in APK"
             exit 1
           fi
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/librustudio_android.so'
