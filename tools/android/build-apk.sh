@@ -185,7 +185,7 @@ sed \
     -e "s/@VERSION_NAME@/$VERSION/g" \
     "$ROOT/tools/android/AndroidManifest.xml" > "$STAGE/AndroidManifest.xml"
 
-# 3. Stage launcher icons from existing assets/icons/.
+# 3. Stage the compact ListStudio launcher artwork.
 mkdir -p \
     "$STAGE/res/mipmap-mdpi" \
     "$STAGE/res/mipmap-hdpi" \
@@ -194,10 +194,16 @@ mkdir -p \
     "$STAGE/res/mipmap-xxxhdpi"
 mkdir -p "$STAGE/res/xml"
 cp "$ROOT/tools/android/data_extraction_rules.xml" "$STAGE/res/xml/"
-# Use the ListStudio-branded launcher artwork at every density until dedicated
-# density exports are generated. Keep the package/JNI identifiers unchanged.
+# The source is a compact, square-cropped WebP generated from the approved
+# ListStudio artwork. Decode it during packaging so the repository stores only
+# a small text asset and every Android density uses the same launcher resource.
+ICON_B64="$ROOT/assets/icons/liststudio-launcher.webp.b64"
+if [ ! -s "$ICON_B64" ]; then
+    echo "ListStudio launcher artwork is missing: $ICON_B64" >&2
+    exit 1
+fi
 for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-    cp "$ROOT/assets/icons/liststudio-green-icon-64.png" "$STAGE/res/mipmap-$density/ic_launcher.png"
+    base64 --decode "$ICON_B64" > "$STAGE/res/mipmap-$density/ic_launcher.webp"
 done
 
 # 4. Stage bundled runtime resources (extracted on launch by RustudioActivity).
