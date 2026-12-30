@@ -70,7 +70,17 @@ jobs:
           APK=$(ls target/android/ListStudio-*-arm64-v8a.apk | head -n 1)
           test -f "$APK"
           unzip -l "$APK" | grep -q 'classes.dex'
-          unzip -l "$APK" | grep -q 'assets/resources/api-dump.json'
+          unzip -l "$APK" | grep -q 'assets/resources/api-dump.json.gz'
+          ! unzip -l "$APK" | grep -q 'assets/resources/api-dump.json
+          unzip -l "$APK" | grep -q 'lib/arm64-v8a/librustudio_android.so'
+          unzip -l "$APK" | grep -q 'ic_launcher.webp'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ListStudio-android-arm64-v8a
+          path: target/android/ListStudio-*-arm64-v8a.apk
+          retention-days: 14
+
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/librustudio_android.so'
           unzip -l "$APK" | grep -q 'ic_launcher.webp'
 
