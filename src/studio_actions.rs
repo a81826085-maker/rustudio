@@ -99,7 +99,7 @@ fn gui_target(doc: &rustudio_core::doc::Document) -> Option<Ref> {
 
 /// A submenu title, indented like the items beside it (their check column).
 pub(crate) fn sub_label(label: &str) -> egui::RichText {
-    RichText::new(format!("\u{2007}\u{2007}\u{2007}{label}")).size(13.0)
+    RichText::new(format!("\u{2007}\u{2007}\u{2007}{}", crate::locale::tr(label))).size(13.0)
 }
 
 impl Editor {
@@ -1636,7 +1636,7 @@ impl Editor {
             for (title, items) in MENUS {
                 let expected_popup_id = ui.next_auto_id().with("popup");
                 let was_open = egui::Popup::is_id_open(&ctx, expected_popup_id);
-                let r = ui.menu_button(*title, |ui| {
+                let r = ui.menu_button(crate::locale::tr(title), |ui| {
                     let max_h = (ui.ctx().content_rect().height() - 68.0).max(160.0);
                     egui::ScrollArea::vertical()
                         .id_salt(("top_menu_scroll", *title))
@@ -1726,7 +1726,7 @@ impl Editor {
                     };
                     let (en, ck) = self.action_state(a);
                     let eff_sc = self.ui.shortcuts.menu_display_shortcut(a, sc);
-                    if command_item(ui, Some(a), label, &eff_sc, en, ck, col, w).clicked() {
+                    if command_item(ui, Some(a), crate::locale::tr(label), &eff_sc, en, ck, col, w).clicked() {
                         *chosen = Some(a.to_string());
                         ui.close();
                     }
