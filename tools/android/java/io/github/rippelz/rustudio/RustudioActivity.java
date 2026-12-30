@@ -73,6 +73,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.zip.GZIPInputStream;
 
 public class RustudioActivity extends NativeActivity {
     private final BrowserPanel browserPanel = new BrowserPanel(this);
@@ -1256,6 +1257,33 @@ public class RustudioActivity extends NativeActivity {
         try {
             AssetManager assets = getAssets();
             copyAssetTree(assets, "resources", outRoot);
+            // The API reference is shipped as gzip to keep the Core APK small.
+            // Expand it into the same path expected by rustudio_core::paths::resource.
+            File compressedApi = new File(outRoot, "api-dump.json.gz");
+            File expandedApi = new File(outRoot, "api-dump.json");
+            if (compressedApi.isFile() && (!expandedApi.isFile()
+                    || expandedApi.length() == 0L
+                    || expandedApi.lastModified() < compressedApi.lastModified())) {
+                File temporaryApi = new File(outRoot, "api-dump.json.tmp");
+                try (InputStream in = new GZIPInputStream(new BufferedInputStream(new FileInputStream(compressedApi)));
+                     OutputStream out = new BufferedOutputStream(new FileOutputStream(temporaryApi))) {
+                    byte[] buffer = new byte[65536];
+                    int count;
+                    while ((count = in.read(buffer)) != -1) {
+                        out.write(buffer, 0, count);
+                    }
+                } catch (IOException e) {
+                    // Do not stamp this extraction as complete; a later launch can retry.
+                    //noinspection ResultOfMethodCallIgnored
+                    temporaryApi.delete();
+                    throw e;
+                }
+                if (!temporaryApi.renameTo(expandedApi)) {
+                    //noinspection ResultOfMethodCallIgnored
+                    temporaryApi.delete();
+                    throw new IOException("Could not install the expanded API reference");
+                }
+            }
             if (!outRoot.exists()) {
                 outRoot.mkdirs();
             }
