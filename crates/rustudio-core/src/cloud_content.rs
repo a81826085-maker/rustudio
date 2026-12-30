@@ -37,6 +37,32 @@ struct ManifestFile {
     bytes: u64,
 }
 
+/// Prepare the minimum data required by the editor before Android opens its UI.
+/// The native engine remains inside the APK; only versioned, non-executable
+/// content (API metadata, catalogs and declarative add-ons) is fetched here.
+/// A verified cache is accepted offline. A first install needs a connection.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn bootstrap_required(resource_root: &Path) -> Result<(), String> {
+    let api = resource_root.join("cloud/api-dump.json");
+    let valid_cached = api.is_file() && std::fs::metadata(&api).map(|m| m.len() > 0).unwrap_or(false);
+    if !valid_cached {
+        sync(resource_root)?;
+    } else {
+        // Refresh in place only after the existing verified file is usable.
+        // If the network is unavailable, the current cache remains intact.
+        let _ = sync(resource_root);
+    }
+    if !api.is_file() || std::fs::metadata(&api).map(|m| m.len() == 0).unwrap_or(true) {
+        return Err("ListStudio could not download its required editor data. Connect to the internet and try again.".into());
+    }
+    Ok(())
+}
+
+#[cfg(target_arch = "wasm32")]
+pub fn bootstrap_required(_resource_root: &std::path::Path) -> Result<(), String> {
+    Ok(())
+}
+
 /// Start a non-blocking cloud content check. Failure is deliberately non-fatal:
 /// bundled resources and the last verified cache remain available offline.
 #[cfg(not(target_arch = "wasm32"))]
