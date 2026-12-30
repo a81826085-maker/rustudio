@@ -339,6 +339,7 @@ impl ManageAddonsDialog {
 
         let addons = rustudio_core::cloud_content::installed_cloud_addons();
         let toolkit = addons.iter().find(|addon| addon.id == "liststudio-mobile-toolkit");
+        let cloud_total_bytes = addons.iter().fold(0_u64, |sum, addon| sum.saturating_add(addon.bytes));
 
         egui::Frame::group(ui.style()).show(ui, |ui| {
             ui.set_width(ui.available_width());
@@ -382,7 +383,12 @@ impl ManageAddonsDialog {
         });
 
         ui.add_space(12.0);
-        ui.heading("Установленные модули");
+        ui.horizontal(|ui| {
+            ui.heading("Установленные модули");
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                ui.label(RichText::new(format!("{} модулей · {:.1} КБ", addons.len(), cloud_total_bytes as f64 / 1024.0)).small().color(theme::text_dim()));
+            });
+        });
         if addons.is_empty() {
             ui.label(RichText::new("Облачные модули ещё не установлены.").color(theme::text_dim()));
         } else {
@@ -393,15 +399,24 @@ impl ManageAddonsDialog {
                         ui.horizontal(|ui| {
                             ui.label(RichText::new(&addon.id).strong());
                             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                                if ui.button(RichText::new("Удалить").color(theme::error())).clicked() {
+                                    match rustudio_core::cloud_content::remove_cloud_addon(&addon.id) {
+                                        Ok(true) => self.status = Some((false, format!("{} удалён. Перезапустите редактор.", addon.id))),
+                                        Ok(false) => self.status = Some((true, "Модуль уже отсутствует.".into())),
+                                        Err(error) => self.status = Some((true, error)),
+                                    }
+                                }
                                 ui.label(RichText::new(format!("{:.1} КБ", addon.bytes as f64 / 1024.0)).small().color(theme::text_dim()));
                             });
                         });
-                        ui.label(RichText::new("ListStudio Cloud · SHA-256 проверка").small().color(theme::text_dim()));
+                        ui.label(RichText::new("ListStudio Cloud · SHA-256 проверка · можно удалить отдельно").small().color(theme::text_dim()));
                     });
                     ui.add_space(5.0);
                 }
             });
         }
+        ui.add_space(6.0);
+        ui.label(RichText::new("Защита: этот список показывает только пакеты ListStudio (liststudio-*). Ваши собственные дополнения и файлы проектов не удаляются.").small().color(theme::text_dim()));
     }
 
     // ------------------------------------------------------------------ Tab 1: Addons (Package Manager)
