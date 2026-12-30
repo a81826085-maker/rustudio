@@ -1,8 +1,22 @@
 {
   "schema": 1,
   "product": "ListStudio",
-  "catalog_version": "1.0.1",
+  "catalog_version": "1.0.2",
   "sections": [
+    {
+      "id": "api-reference",
+      "title": "Справочник Roblox API",
+      "status": "available",
+      "provider": "ListStudio Cloud mirror",
+      "asset_groups": [
+        "classes",
+        "properties",
+        "functions",
+        "events",
+        "enums"
+      ],
+      "download_policy": "sha256-verified-background-cache-with-apk-fallback"
+    },
     {
       "id": "creator-marketplace",
       "title": "Библиотека ассетов",
